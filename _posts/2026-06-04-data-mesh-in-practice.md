@@ -43,13 +43,16 @@ The steps below outline how to set up an account-per-domain Data Mesh on Snowfla
 Each domain gets its own Snowflake account with a standardised naming convention. Use Terraform or the Snowflake REST API to provision accounts programmatically.
 
 ```sql
--- Central governance account: create domain principals
-CREATE OR REPLACE ROLE domain_marketing_admin;
-CREATE OR REPLACE ROLE domain_finance_admin;
-CREATE OR REPLACE ROLE domain_supplychain_admin;
+-- Run as an organization administrator
+CREATE ACCOUNT IF NOT EXISTS domain_marketing
+    ADMIN_NAME = 'marketing_admin'
+    ADMIN_RSA_PUBLIC_KEY = '<public_key>'
+    ADMIN_USER_TYPE = SERVICE
+    EMAIL = 'data-lead@marketing.internal'
+    EDITION = ENTERPRISE;
 
--- Grant each domain admin autonomy over their own account
-GRANT ACCOUNTADMIN ON ACCOUNT TO ROLE domain_marketing_admin;
+-- Repeat for domain_finance and domain_supplychain.
+-- Each initial admin user is granted ACCOUNTADMIN in its own account only.
 ```
 
 #### Step 2: Standardise Domain Databases
@@ -57,31 +60,30 @@ GRANT ACCOUNTADMIN ON ACCOUNT TO ROLE domain_marketing_admin;
 Every domain database follows the same structural contract. This ensures interoperability when domains share data products.
 
 ```sql
--- Run inside each domain account
-CREATE OR REPLACE DATABASE marketing_domain;
-CREATE OR REPLACE DATABASE finance_domain;
-CREATE OR REPLACE DATABASE supplychain_domain;
+-- Run in the MARKETING account.
+-- The finance and supply chain accounts create finance_domain and supplychain_domain in the same way.
+CREATE DATABASE IF NOT EXISTS marketing_domain;
 
 -- Standard schema structure per domain
-USE DATABASE marketing_domain;
-CREATE SCHEMA IF NOT EXISTS raw;         -- Landing zone for source systems
-CREATE SCHEMA IF NOT EXISTS processed;   -- Cleaned, conformed data products
-CREATE SCHEMA IF NOT EXISTS curated;     -- Aggregated, business-ready datasets
+CREATE SCHEMA IF NOT EXISTS marketing_domain.raw;         -- Landing zone for source systems
+CREATE SCHEMA IF NOT EXISTS marketing_domain.processed;   -- Cleaned, conformed data
+CREATE SCHEMA IF NOT EXISTS marketing_domain.curated;     -- Business-ready data products
 ```
 
 #### Step 3: Configure Zero-Copy Data Sharing
 
-This is the core mechanism that makes Data Mesh viable. Domains share curated data products without ETL duplication.
+This is the core mechanism that makes Data Mesh viable. Domains share curated data products without ETL duplication. Direct shares like this one work between accounts in the same region. To share across regions or clouds, use listings with auto-fulfillment, or replicate the data first.
 
 ```sql
--- MARKETING DOMAIN: Create a share for customer analytics
-CREATE OR REPLACE SHARE customer_analytics_share;
+-- MARKETING ACCOUNT: Create a share for customer analytics.
+-- Assumes the table marketing_domain.curated.customer_segments already exists.
+CREATE SHARE IF NOT EXISTS customer_analytics_share;
 GRANT USAGE ON DATABASE marketing_domain TO SHARE customer_analytics_share;
 GRANT USAGE ON SCHEMA marketing_domain.curated TO SHARE customer_analytics_share;
 GRANT SELECT ON TABLE marketing_domain.curated.customer_segments TO SHARE customer_analytics_share;
 
--- Add consumer accounts to the share
-ALTER SHARE customer_analytics_share ADD ACCOUNTS = ('FINANCE_DOMAIN_ACCOUNT', 'SUPPLYCHAIN_DOMAIN_ACCOUNT');
+-- Add consumer accounts, using your own organization name in place of myorg
+ALTER SHARE customer_analytics_share ADD ACCOUNTS = myorg.domain_finance, myorg.domain_supplychain;
 ```
 
 #### Step 4: Consumer-Side Data Ingestion
@@ -89,13 +91,16 @@ ALTER SHARE customer_analytics_share ADD ACCOUNTS = ('FINANCE_DOMAIN_ACCOUNT', '
 The consuming domain creates a database from the shared data product. This is a live view, so no data is copied.
 
 ```sql
--- FINANCE DOMAIN: Consume marketing customer segments
-CREATE OR REPLACE DATABASE finance_customer_analytics
-FROM SHARE marketing_domain.customer_analytics_share;
+-- FINANCE ACCOUNT: Find the provider account name in the owner_account column
+SHOW SHARES;
+
+-- Create a database from the share
+CREATE DATABASE finance_customer_analytics
+FROM SHARE <provider_account>.customer_analytics_share;
 
 -- Query the shared data directly
-SELECT segment_name, COUNT(*) as customer_count
-FROM finance_customer_analytics.marketing_domain.curated.customer_segments
+SELECT segment_name, COUNT(*) AS customer_count
+FROM finance_customer_analytics.curated.customer_segments
 GROUP BY 1;
 ```
 
@@ -105,10 +110,10 @@ A central catalogue tracks which domains publish which data products. We use a l
 
 ```sql
 -- GOVERNANCE ACCOUNT: Data product registry
-CREATE OR REPLACE DATABASE governance;
+CREATE DATABASE IF NOT EXISTS governance;
 CREATE SCHEMA IF NOT EXISTS governance.metadata;
 
-CREATE TABLE governance.metadata.data_products (
+CREATE TABLE IF NOT EXISTS governance.metadata.data_products (
     domain_name     VARCHAR(50),
     product_name    VARCHAR(100),
     share_name      VARCHAR(100),
@@ -127,54 +132,57 @@ VALUES
 
 #### Step 6: Cross-Domain Quality Gates
 
-Use Snowflake Tasks and Streams to validate data products before they're published. This ensures downstream consumers always receive trusted data.
+Use Snowflake Tasks to validate data products on a schedule. The checks run and are stored in the domain's own account, which gives each domain a record of whether its data product passed.
 
 ```sql
--- MARKETING DOMAIN: Automated quality check on customer segments
-CREATE OR REPLACE TABLE governance.metadata.quality_checks (
-    domain_name     VARCHAR(50),
-    table_name      VARCHAR(100),
-    check_date      DATE DEFAULT CURRENT_DATE(),
-    row_count       INTEGER,
-    null_customer_id INTEGER,
-    passed          BOOLEAN
+-- MARKETING ACCOUNT: Automated quality check on customer segments
+CREATE SCHEMA IF NOT EXISTS marketing_domain.quality;
+
+CREATE TABLE IF NOT EXISTS marketing_domain.quality.quality_checks (
+    table_name        VARCHAR(100),
+    check_date        DATE DEFAULT CURRENT_DATE(),
+    row_count         INTEGER,
+    null_customer_id  INTEGER,
+    passed            BOOLEAN
 );
 
--- Run quality gate nightly
-CREATE OR REPLACE TASK marketing_domain.quality_checks.run_customer_quality
-WAREHOUSE = quality_check_warehouse
-SCHEDULE = 'USAILY'
+-- Run the check nightly at 02:00 UTC (assumes the warehouse already exists)
+CREATE OR REPLACE TASK marketing_domain.quality.run_customer_quality
+    WAREHOUSE = quality_check_warehouse
+    SCHEDULE = 'USING CRON 0 2 * * * UTC'
 AS
-INSERT INTO governance.metadata.quality_checks 
-    (domain_name, table_name, row_count, null_customer_id, passed)
-SELECT 
-    'marketing',
+INSERT INTO marketing_domain.quality.quality_checks
+    (table_name, row_count, null_customer_id, passed)
+SELECT
     'customer_segments',
     COUNT(*),
-    SUM(CASE WHEN customer_id IS NULL THEN 1 ELSE 0 END),
-    SUM(CASE WHEN customer_id IS NULL THEN 1 ELSE 0 END) = 0
+    COUNT_IF(customer_id IS NULL),
+    COUNT(*) > 0 AND COUNT_IF(customer_id IS NULL) = 0
 FROM marketing_domain.curated.customer_segments;
 
-ALTER TASK marketing_domain.quality_checks.run_customer_quality RESUME;
+-- New tasks are created suspended
+ALTER TASK marketing_domain.quality.run_customer_quality RESUME;
 ```
 
 #### Step 7: FinOps Cost Tracking
 
-Leverage Snowflake's account usage views to track compute cost per domain. This feeds directly into the financial isolation model.
+Leverage Snowflake's organization usage views to track compute per domain, with one account for each domain. This feeds directly into the financial isolation model.
 
 ```sql
--- GOVERNANCE ACCOUNT: Monthly compute cost by warehouse (proxy for domain)
-CREATE OR REPLACE VIEW governance.metadata.monthly_compute_cost AS
-SELECT 
-    DATE_TRUNC('month', usage_date) AS month,
-    warehouse_name,
-    SUM(credits_used_cloud_compute) AS credits_used,
-    SUM(credits_used_cloud_services) AS service_credits,
-    (SUM(credits_used_cloud_compute) + SUM(credits_used_cloud_services)) * 3.00 AS estimated_cost_usd
-FROM snowflake.account_usage.metering_history
-WHERE warehouse_name LIKE '%domain%'
-GROUP BY 1, 2
-ORDER BY 1, 2;
+-- GOVERNANCE ACCOUNT: Monthly warehouse credits by domain account.
+-- Needs access to the SNOWFLAKE.ORGANIZATION_USAGE schema.
+CREATE OR REPLACE VIEW governance.metadata.monthly_compute_credits AS
+SELECT
+    DATE_TRUNC('month', start_time) AS month,
+    account_name,
+    SUM(credits_used_compute) AS compute_credits,
+    SUM(credits_used_cloud_services) AS cloud_services_credits
+FROM snowflake.organization_usage.warehouse_metering_history
+WHERE account_name ILIKE 'domain%'
+GROUP BY 1, 2;
+
+-- Billed credits can be lower, because of the cloud services adjustment.
+-- For cost in your own currency, see the USAGE_IN_CURRENCY_DAILY view.
 ```
 
 ### The Governance Checklist
