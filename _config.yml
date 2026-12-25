@@ -13,9 +13,6 @@ social:
     - https://linkedin.com/company/extrodata
     - https://twitter.com/extrodata
 
-# Open Graph / Twitter Card image (1200x630 recommended)
-og_image: "/assets/images/og-share.jpg"
-
 # SEO settings
 seo:
   tag_type: website
@@ -34,9 +31,13 @@ collections:
 defaults:
   - scope:
       path: ""
-      type: "any"
     values:
-      og_image: "/assets/images/og-share.jpg"
+      # Social share image, output by jekyll-seo-tag (1200x630 recommended).
+      # Keep width/height in step with the actual file.
+      image:
+        path: "/assets/images/og-share.jpg"
+        width: 1920
+        height: 300
   - scope:
       path: "_pages"
       type: "pages"
