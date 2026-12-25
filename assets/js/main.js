@@ -111,6 +111,15 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileOverlay.setAttribute('aria-hidden', isOpen);
     });
 
+    // Close mobile nav if the window grows to the full menu
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', (e) => {
+      if (e.matches) {
+        document.body.classList.remove('nav-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        mobileOverlay.setAttribute('aria-hidden', 'true');
+      }
+    });
+
     // Close mobile nav when a link is clicked
     mobileOverlay.querySelectorAll('.mobile-nav-link').forEach((link) => {
       link.addEventListener('click', () => {
