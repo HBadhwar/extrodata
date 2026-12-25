@@ -2,6 +2,8 @@
 {% assign service_url = page.related_service %}
 {% unless service_url %}
   {% case page.category %}
+    {% when 'AI Agents', 'Context & Semantics' %}{% assign service_url = '/ai-capabilities/data-agents/' %}
+    {% when 'AI Models', 'AI Governance & Operations' %}{% assign service_url = '/ai-capabilities/' %}
     {% when 'Architecture', 'Data Strategy' %}{% assign service_url = '/data-strategy/' %}
     {% when 'Data Engineering' %}{% assign service_url = '/data-engineering/' %}
     {% when 'Analytics & BI' %}{% assign service_url = '/analytics-bi/' %}

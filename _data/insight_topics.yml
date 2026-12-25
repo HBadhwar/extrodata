@@ -1,0 +1,31 @@
+# Topics on the Insights page, in display order. A topic appears once it has an article.
+# card: false keeps a topic as a filter button only.
+- name: "AI Agents"
+  icon: bot
+  description: "Agent design, MCP and A2A, memory, identity and multi-agent workflows."
+- name: "Context & Semantics"
+  icon: share-2
+  description: "Context layers, ontologies and semantic views that give AI business meaning."
+- name: "AI Models"
+  icon: brain
+  description: "Small and large language models, reasoning and machine learning."
+- name: "AI Governance & Operations"
+  icon: scale
+  description: "Evaluation, monitoring, security, cost control and AI regulation."
+- name: "Architecture"
+  icon: network
+  description: "Data mesh, lakehouse patterns, and enterprise-scale data platform design."
+- name: "Analytics & BI"
+  icon: bar-chart-3
+  description: "Semantic layers, dashboard design, and modern BI migration strategies."
+- name: "Data Engineering"
+  icon: git-branch
+  description: "Pipeline architecture, streaming patterns, and ELT best practices."
+- name: "Data Strategy"
+  icon: shield-check
+  description: "Governance frameworks, compliance, and data quality programmes."
+- name: "Cloud Platforms"
+  icon: cloud
+  description: "Snowflake, Databricks, Azure: platform selection and migration paths."
+- name: "Company"
+  card: false

@@ -127,3 +127,9 @@
 .certifications-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 [data-theme="dark"] body { background-image: radial-gradient(circle at 50% -20%, rgba(0, 232, 242, 0.08) 0%, transparent 50%); }
 .related-service { margin-top: var(--space-10); padding-top: var(--space-5); border-top: 1px solid var(--color-divider); }
+
+// Insights topics: centre an incomplete last row as topics are added
+.categories-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.categories-grid .category-card { flex: 0 0 calc((100% - 2 * var(--space-6)) / 3); }
+@media (max-width: 1024px) { .categories-grid .category-card { flex-basis: calc((100% - var(--space-6)) / 2); } }
+@media (max-width: 640px) { .categories-grid .category-card { flex-basis: 100%; } }

@@ -17,77 +17,23 @@ reading_time: 3 min read
 
     <div class="categories-grid">
 
-      <!-- Architecture -->
-      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="0" data-category="architecture">
+      {% assign stagger = 0 %}
+      {% for topic in site.data.insight_topics %}
+      {% assign topic_posts = site.posts | where: 'category', topic.name %}
+      {% if topic.card != false and topic_posts.size > 0 %}
+      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="{{ stagger }}" data-category="{{ topic.name | slugify }}">
         <div class="category-card__content">
           <div class="category-card__icon-wrap">
-            <i data-lucide="network" style="width:24px;height:24px;"></i>
+            <i data-lucide="{{ topic.icon }}" style="width:24px;height:24px;"></i>
           </div>
-          <h3 class="category-card__title">Architecture</h3>
-          <p class="category-card__desc">Data mesh, lakehouse patterns, and enterprise-scale data platform design.</p>
-          <span class="category-card__count">{% assign count = 0 %}{% for post in site.posts %}{% if post.category == 'Architecture' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{{ count }} article{% if count > 1 %}s{% endif %}</span>
+          <h3 class="category-card__title">{{ topic.name | escape }}</h3>
+          <p class="category-card__desc">{{ topic.description }}</p>
+          <span class="category-card__count">{{ topic_posts.size }} article{% if topic_posts.size > 1 %}s{% endif %}</span>
         </div>
       </a>
-
-      <!-- Analytics & BI -->
-      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="1" data-category="analytics-bi">
-        <div class="category-card__content">
-          <div class="category-card__icon-wrap">
-            <i data-lucide="bar-chart-3" style="width:24px;height:24px;"></i>
-          </div>
-          <h3 class="category-card__title">Analytics & BI</h3>
-          <p class="category-card__desc">Semantic layers, dashboard design, and modern BI migration strategies.</p>
-          <span class="category-card__count">{% assign count = 0 %}{% for post in site.posts %}{% if post.category == 'Analytics & BI' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{{ count }} article{% if count > 1 %}s{% endif %}</span>
-        </div>
-      </a>
-
-      <!-- Data Engineering -->
-      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="2" data-category="data-engineering">
-        <div class="category-card__content">
-          <div class="category-card__icon-wrap">
-            <i data-lucide="git-branch" style="width:24px;height:24px;"></i>
-          </div>
-          <h3 class="category-card__title">Data Engineering</h3>
-          <p class="category-card__desc">Pipeline architecture, streaming patterns, and ELT best practices.</p>
-          <span class="category-card__count">{% assign count = 0 %}{% for post in site.posts %}{% if post.category == 'Data Engineering' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{{ count }} article{% if count > 1 %}s{% endif %}</span>
-        </div>
-      </a>
-
-      <!-- Data Strategy -->
-      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="3" data-category="data-strategy">
-        <div class="category-card__content">
-          <div class="category-card__icon-wrap">
-            <i data-lucide="shield-check" style="width:24px;height:24px;"></i>
-          </div>
-          <h3 class="category-card__title">Data Strategy</h3>
-          <p class="category-card__desc">Governance frameworks, compliance, and data quality programmes.</p>
-          <span class="category-card__count">{% assign count = 0 %}{% for post in site.posts %}{% if post.category == 'Data Strategy' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{{ count }} article{% if count > 1 %}s{% endif %}</span>
-        </div>
-      </a>
-
-      <!-- Cloud Platforms -->
-      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="4" data-category="cloud-platforms">
-        <div class="category-card__content">
-          <div class="category-card__icon-wrap">
-            <i data-lucide="cloud" style="width:24px;height:24px;"></i>
-          </div>
-          <h3 class="category-card__title">Cloud Platforms</h3>
-          <p class="category-card__desc">Snowflake, Databricks, Azure: platform selection and migration paths.</p>
-          <span class="category-card__count">{% assign count = 0 %}{% for post in site.posts %}{% if post.category == 'Cloud Platforms' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{{ count }} article{% if count > 1 %}s{% endif %}</span>
-        </div>
-      </a>
-
-      <!-- Company -->
-      <a href="#posts-grid" class="category-card reveal-stagger" data-stagger="5" data-category="company">
-        <div class="category-card__content">
-          <div class="category-card__icon-wrap">
-            <i data-lucide="building-2" style="width:24px;height:24px;"></i>
-          </div>
-          <h3 class="category-card__title">Company</h3>
-          <p class="category-card__desc">Our mission, values, and perspective on the AI consulting landscape.</p>
-          <span class="category-card__count">{% assign count = 0 %}{% for post in site.posts %}{% if post.category == 'Company' %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}{{ count }} article{% if count > 1 %}s{% endif %}</span>
-        </div>
-      </a>
+      {% assign stagger = stagger | plus: 1 %}
+      {% endif %}
+      {% endfor %}
 
     </div>
   </div>
@@ -100,22 +46,11 @@ reading_time: 3 min read
   <div class="container">
     <div class="insights-categories reveal">
       <button class="category-pill active" data-category="all">All Posts</button>
-      {% assign unique_cats = "" | split: "" %}
-      {% for post in site.posts %}
-        {% if post.category and post.category != '' %}
-          {% assign found = false %}
-          {% for existing in unique_cats %}
-            {% if existing == post.category %}
-              {% assign found = true %}
-            {% endif %}
-          {% endfor %}
-          {% unless found %}
-            {% assign unique_cats = unique_cats | push: post.category %}
-          {% endunless %}
+      {% for topic in site.data.insight_topics %}
+        {% assign topic_posts = site.posts | where: 'category', topic.name %}
+        {% if topic_posts.size > 0 %}
+        <button class="category-pill" data-category="{{ topic.name | slugify }}">{{ topic.name | escape }}</button>
         {% endif %}
-      {% endfor %}
-      {% for cat in unique_cats %}
-        <button class="category-pill" data-category="{{ cat | downcase | slugify }}">{{ cat }}</button>
       {% endfor %}
     </div>
   </div>
