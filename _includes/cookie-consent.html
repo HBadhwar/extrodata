@@ -45,11 +45,36 @@ document.addEventListener('DOMContentLoaded', function() {
       localStorage.setItem('cookie_consent', 'declined');
       banner.classList.remove('cookie-consent--visible');
       setTimeout(function() { banner.style.display = 'none'; }, 300);
+      removeAnalytics();
     });
+  }
+
+  // "Cookie settings" links reopen the banner so the choice can be changed
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      banner.style.display = 'block';
+      void banner.offsetHeight; // so the slide-in transition runs
+      banner.classList.add('cookie-consent--visible');
+      declineBtn.focus();
+    });
+  });
+
+  // Consent withdrawn: stop Google Analytics, delete its cookies, reload without it
+  function removeAnalytics() {
+    window['ga-disable-G-NP035XC2PS'] = true;
+    document.cookie.split(';').forEach(function(c) {
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_ga') !== 0) return;
+      var expire = name + '=; Max-Age=0; path=/';
+      document.cookie = expire;
+      document.cookie = expire + '; domain=.' + location.hostname.replace(/^www\./, '');
+    });
+    if (window.googleTagLoaded) location.reload();
   }
 
   function initAnalytics() {
     // Google Tag Manager — defined in _layouts/default.html <head>
+    window['ga-disable-G-NP035XC2PS'] = false;
     if (typeof window.loadGoogleTag === 'function') window.loadGoogleTag();
   }
 });

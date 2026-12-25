@@ -561,7 +561,22 @@ body.nav-open {
   gap: var(--space-2);
 }
 
-.footer-legal a {
+// A button that reads as a text link, such as "Cookie settings"
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-primary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+.footer-legal a,
+.footer-legal .link-button {
   color: var(--color-text-faint);
 
   &:hover {
