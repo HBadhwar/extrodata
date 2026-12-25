@@ -1,5 +1,5 @@
 title: Extrodata
-description: "Extraordinary Data Insights — AI & Data consulting for the enterprise."
+description: "Extraordinary data insights. AI and data consulting for the enterprise."
 baseurl: ""
 url: "https://extrodata.com"
 email: enquiries@extrodata.com
@@ -43,6 +43,9 @@ defaults:
       type: "pages"
     values:
       layout: "page"
+      # Without this, jekyll-seo-tag labels every page as a blog post
+      seo:
+        type: WebPage
   - scope:
       path: "_posts"
       type: "posts"

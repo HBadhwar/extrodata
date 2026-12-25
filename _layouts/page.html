@@ -3,14 +3,36 @@ layout: default
 ---
 
 {% if page.hero_title %}
-<div class="page-hero container">
-  <h1 class="page-hero__title reveal">{{ page.hero_title }}</h1>
-  {% if page.hero_subtitle %}
-  <p class="page-hero__subtitle reveal">{{ page.hero_subtitle }}</p>
-  {% endif %}
+<div class="page-hero on-dark">
+  <div class="container">
+    <h1 class="page-hero__title">{{ page.hero_title }}</h1>
+    {% if page.hero_subtitle %}
+    <p class="page-hero__subtitle">{{ page.hero_subtitle }}</p>
+    {% endif %}
+  </div>
 </div>
 {% endif %}
 
-<div class="container">
+{% comment %} Pages built from sections bring their own containers, so shaded bands can run edge to edge {% endcomment %}
+{% if content contains '<section' %}
+<div class="page-body">
   {{ content }}
 </div>
+{% else %}
+<div class="container page-body">
+  {{ content }}
+</div>
+{% endif %}
+
+{% if page.service_name %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": {{ page.service_name | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "provider": { "@type": "Organization", "name": "Extrodata", "url": {{ site.url | jsonify }} }
+}
+</script>
+{% endif %}

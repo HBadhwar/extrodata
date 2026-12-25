@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Determine initial theme: localStorage → default 'dark'
-  const storedTheme = localStorage.getItem('theme') || 'dark';
+  const storedTheme = localStorage.getItem('theme') || 'light';
   setTheme(storedTheme);
 
   // Toggle on click (works for both desktop and mobile buttons)
@@ -41,22 +41,14 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 1. Hero Video Play Fallback ─────────────────────────── */
 
   const heroVideo = document.getElementById('hero-video');
-  if (heroVideo) {
-    // Try autoplay; if blocked by browser, retry on first interaction with the hero area only
-    const playPromise = heroVideo.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        const heroSection = heroVideo.closest('.hero-cinematic');
-        const unblock = (e) => {
-          // Only unblock if the click is inside the hero section, not elsewhere on the page
-          if (heroSection && heroSection.contains(e.target)) {
-            heroVideo.play().catch(() => {});
-          }
-        };
-        document.addEventListener('click', unblock, { once: true });
-        document.addEventListener('touchstart', unblock, { once: true });
-      });
-    }
+  const videoToggle = document.getElementById('hero-video-toggle');
+  if (heroVideo && videoToggle) {
+    const label = () => { videoToggle.textContent = heroVideo.paused ? 'Play video' : 'Pause video'; };
+    const play = () => heroVideo.play().catch(label);
+    heroVideo.addEventListener('play', label);
+    heroVideo.addEventListener('pause', label);
+    videoToggle.addEventListener('click', () => (heroVideo.paused ? play() : heroVideo.pause()));
+    play();
   }
 
   /* ── 1. Cinematic Scroll Reveal (IntersectionObserver + Stagger) ──── */

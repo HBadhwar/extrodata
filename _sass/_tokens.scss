@@ -15,8 +15,8 @@
 
   /* ── Text ─────────────────────────────────────────────── */
   --color-text:          #e4e7ed;
-  --color-text-muted:    #8b95a8;
-  --color-text-faint:    #5a6478;
+  --color-text-muted:    #a3adbd;
+  --color-text-faint:    #7f8a9e;
 
   /* ── Brand / Accent ───────────────────────────────────── */
   --color-primary:         #00E8F2;
@@ -47,10 +47,10 @@
   --text-xs:   clamp(0.75rem,  0.7rem + 0.25vw,  0.875rem);
   --text-sm:   clamp(0.875rem, 0.8rem + 0.35vw,  1rem);
   --text-base: clamp(1rem,     0.95rem + 0.25vw,  1.125rem);
-  --text-lg:   clamp(1.125rem, 1rem + 0.75vw,     1.5rem);
-  --text-xl:   clamp(1.5rem,   1.2rem + 1.25vw,   2.25rem);
-  --text-2xl:  clamp(2rem,     1.2rem + 2.5vw,    3.5rem);
-  --text-3xl:  clamp(2.5rem,   1rem + 4vw,        5rem);
+  --text-lg:   clamp(1.125rem, 1.05rem + 0.3vw,  1.25rem);
+  --text-xl:   clamp(1.375rem, 1.2rem + 0.7vw,   1.75rem);
+  --text-2xl:  clamp(1.75rem,  1.4rem + 1.3vw,   2.5rem);
+  --text-3xl:  clamp(2.125rem, 1.5rem + 2.2vw,   3.5rem);
 
   /* ── Radius ───────────────────────────────────────────── */
   --radius-sm:  0.375rem;
@@ -60,7 +60,7 @@
   --radius-full: 9999px;
 
   /* ── Fonts ────────────────────────────────────────────── */
-  --font-display: 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --font-display: 'Inter Tight', 'Inter', 'Helvetica Neue', sans-serif;
   --font-body:    'Inter', 'Helvetica Neue', sans-serif;
 
   /* ── Transitions ──────────────────────────────────────── */
@@ -88,14 +88,14 @@
   --color-border:        rgba(0, 0, 0, 0.1);
 
   /* ── Text ─────────────────────────────────────────────── */
-  --color-text:          #1a1a2e;
+  --color-text:          #14202b;
   --color-text-muted:    #4a5568;
   --color-text-faint:    #8896a8;
 
   /* ── Brand / Accent ───────────────────────────────────── */
-  --color-primary:         #007ea7;
-  --color-primary-hover:   #00c2cb;
-  --color-primary-highlight: rgba(0, 126, 167, 0.08);
+  --color-primary:         #0b5c7a;
+  --color-primary-hover:   #084559;
+  --color-primary-highlight: rgba(11, 92, 122, 0.07);
   --color-btn-on-primary:  #ffffff;
 
   /* ── Shadows ──────────────────────────────────────────── */

@@ -6,14 +6,14 @@ author: "Extrodata Team"
 category: "Analytics & BI"
 description: "A technical guide for enterprises looking to migrate off legacy SSAS cubes to modern, scalable semantic layers."
 reading_time: 5 min read
-featured_image: "/assets/images/data-analytics-banner.jpg"
+featured_image: "/assets/images/graphics/analytics.svg"
 ---
 
 Thousands of enterprises are currently running business-critical reporting on legacy SQL Server Analysis Services (SSAS) cubes. Whether multidimensional or tabular, these on-premises (or lift-and-shift cloud) cubes were brilliant for their time. Today, however, they represent a significant bottleneck.
 
 They are expensive to scale, difficult to integrate with modern CI/CD workflows, and lock your business logic into proprietary MDX or DAX silos. 
 
-If you are planning a migration to a modern cloud data platform, the semantic layer is often the highest-risk phase. Here is our practical checklist for a zero-disruption migration.
+If you are planning a migration to a modern cloud data platform, the semantic layer is often the highest-risk phase. Here is our practical checklist for a low-risk migration.
 
 ### 1. Audit and Decouple MDX/DAX Logic
 The biggest mistake enterprises make is trying to recreate SSAS calculated measures directly in a BI tool. Instead, push as much of this logic as possible down to the data warehouse transformation layer (using dbt or Snowflake native SQL). Reserve the semantic layer strictly for dynamic aggregations and user context, rather than hardcoded business rules.

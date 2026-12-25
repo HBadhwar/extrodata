@@ -3,6 +3,7 @@ layout: post
 title: "Snowflake + GA4 Raw Data: Setting Up the GARD Connector End-to-End"
 author: "Extrodata Team"
 category: "Data Engineering"
+related_service: "/cloud-data-platforms/"
 featured_image: "/assets/images/ga4-snowflake-hero.svg"
 description: "A complete guide to connecting Google Analytics 4 raw event data to Snowflake using the GARD connector, from setup to downstream analytics."
 reading_time: true
@@ -10,7 +11,7 @@ reading_time: true
 
 ## What Is GA4 Raw Data?
 
-Google Analytics 4 (GA4) shifted from session-based tracking to an **event-driven data model**. Every user interaction — page views, clicks, scrolls, video plays, purchases — is recorded as a discrete event with associated parameters.
+Google Analytics 4 (GA4) shifted from session-based tracking to an **event-driven data model**. Every user interaction (page views, clicks, scrolls, video plays, purchases) is recorded as a discrete event with associated parameters.
 
 The "raw" GA4 export (via BigQuery linkage) gives you the underlying `events` table in its native structure:
 
@@ -28,7 +29,7 @@ The "raw" GA4 export (via BigQuery linkage) gives you the underlying `events` ta
 }
 ```
 
-Unlike the GA4 UI reports (which aggregate and sample), the raw BigQuery export is **unsampled, unaggregated, and contains every parameter** — making it the source of truth for advanced analytics.
+Unlike the GA4 UI reports (which aggregate and sample), the raw BigQuery export is **unsampled, unaggregated, and contains every parameter**, which makes it the source of truth for advanced analytics.
 
 ### Why This Matters for Media & Advertising
 
@@ -46,7 +47,7 @@ Unlike the GA4 UI reports (which aggregate and sample), the raw BigQuery export 
 For media buyers and performance marketers, raw GA4 data enables:
 
 - **True last-touch and multi-touch attribution** by joining click IDs (`gclid`, `gbraid`, `wbraid`) back to ad platform spend data
-- **Return on Ad Spend (ROAS)** calculated at the campaign, ad set, or keyword level — not just the channel level
+- **Return on Ad Spend (ROAS)** calculated at the campaign, ad set, or keyword level as well as the channel level
 - **Incrementality measurement** by comparing converted user cohorts against holdout groups
 - **Customer Lifetime Value (CLV) modelling** using full event histories rather than aggregated sessions
 - **Fraud detection** by analysing event patterns (impossible travel, bot signatures, velocity anomalies)
@@ -57,16 +58,16 @@ For media buyers and performance marketers, raw GA4 data enables:
 
 Key features:
 
-- **Managed ingestion** — no Python environment, no cron jobs; runs natively inside Snowflake
-- **Multiple export types** — supports Daily, Fresh Daily (GA360), Intraday (streaming), and User data tables
-- **Automatic schema mapping** — creates flattened views alongside raw VARIANT tables
-- **Incremental intraday loads** — near-real-time data with 8-hour default sync intervals
-- **Configurable scheduling** — adjust sync frequency via Snowflake Tasks
+- **Managed ingestion:** no Python environment, no cron jobs; runs natively inside Snowflake
+- **Multiple export types:** supports Daily, Fresh Daily (GA360), Intraday (streaming), and User data tables
+- **Automatic schema mapping:** creates flattened views alongside raw VARIANT tables
+- **Incremental intraday loads:** near-real-time data with 8-hour default sync intervals
+- **Configurable scheduling:** adjust sync frequency via Snowflake Tasks
 
 ### Architecture Overview
 
 <div class="diagram-container">
-  <img src="/assets/images/gard-architecture-inline.svg" alt="GARD Connector architecture: GA4 Property flows to BigQuery, then through GARD Connector on Snowflake Marketplace into Snowflake Warehouse and Views — a fully managed pipeline with no Python or cron jobs required">
+  <img src="/assets/images/gard-architecture-inline.svg" alt="GARD Connector architecture: GA4 Property flows to BigQuery, then through GARD Connector on Snowflake Marketplace into Snowflake Warehouse and Views, a fully managed pipeline with no Python or cron jobs required">
 </div>
 
 The connector temporarily owns the destination tables and views while installed. During uninstallation, ownership can be transferred to your own role so you retain the data.
@@ -77,7 +78,7 @@ Before installing the connector:
 
 1. **GA4 property** with BigQuery linkage enabled (Admin → Product Linking → BigQuery Links)
 2. **Google Cloud project** with the Cloud Resource Manager API enabled
-3. **Snowflake account** (not a trial account — connectors are blocked on trials due to external access security)
+3. **Snowflake account** (not a trial account, because connectors are blocked on trials due to external access security)
 4. A user with **ACCOUNTADMIN** role, or a custom role with the required privileges listed below
 
 ### Required Snowflake Privileges
@@ -96,10 +97,10 @@ If you're not using ACCOUNTADMIN, your role needs:
 1. In GA4, go to **Admin → Product Linking → BigQuery Links**
 2. Click **Link** and select your Google Cloud project
 3. Choose the export type(s):
-   - **Daily** — `events_XXXXXX` tables, created once per day (available for all GA4 properties)
-   - **Fresh Daily** — `events_fresh_XXXXXX` tables, refreshed up to hourly (GA360 only)
-   - **Streaming** — `events_intraday_XXXXXX` table, continuous export throughout the day
-   - **Users** — `users_XXXXXX` and `pseudonymous_users_XXXXXX` tables
+   - **Daily:** `events_XXXXXX` tables, created once per day (available for all GA4 properties)
+   - **Fresh Daily:** `events_fresh_XXXXXX` tables, refreshed up to hourly (GA360 only)
+   - **Streaming:** `events_intraday_XXXXXX` table, continuous export throughout the day
+   - **Users:** `users_XXXXXX` and `pseudonymous_users_XXXXXX` tables
 
 It can take up to 24 hours for data to appear in BigQuery after enabling the link.
 
@@ -141,8 +142,8 @@ You'll need the **client email** and **private key** from this file during conne
 3. Search for **"Snowflake Connector for Google Analytics Raw Data"**
 4. Click **Get**
 5. In the dialog:
-   - **Application name** — enter the database name for the connector instance (e.g., `SNOWFLAKE_CONNECTOR_FOR_GOOGLE_ANALYTICS_RAW_DATA`)
-   - **Warehouse used for installation** — select a warehouse for the installation process only
+   - **Application name:** enter the database name for the connector instance (e.g., `SNOWFLAKE_CONNECTOR_FOR_GOOGLE_ANALYTICS_RAW_DATA`)
+   - **Warehouse used for installation:** select a warehouse for the installation process only
 6. Click **Get**, then **Open**
 
 > The installation warehouse is separate from the warehouse the connector uses for data sync. You'll configure the sync warehouse in the next step.
@@ -172,12 +173,12 @@ Select your authentication method and provide credentials:
 
 **Service Account:**
 - Upload the JSON key file, or manually enter:
-  - **Client email** — the service account email address
-  - **Private key** — paste the key content (remove `-----BEGIN PRIVATE KEY-----`, `-----END PRIVATE KEY-----`, and `\n` characters)
+  - **Client email:** the service account email address
+  - **Private key:** paste the key content (remove `-----BEGIN PRIVATE KEY-----`, `-----END PRIVATE KEY-----`, and `\n` characters)
 
 **OAuth 2.0:**
-- **Client ID** — from Google Cloud credentials
-- **Client Secret** — from Google Cloud credentials
+- **Client ID:** from Google Cloud credentials
+- **Client Secret:** from Google Cloud credentials
 
 Click **Connect**. If using OAuth, you'll be redirected to complete the Google authentication flow.
 
@@ -197,8 +198,8 @@ The connector verifies it can access your GA4 data in BigQuery. On success, you 
 
 Each property triggers two loads:
 
-- **Initial load** — ingests all historical data, running backwards from today to the earliest available date
-- **Present load** — ingests current and future data going forward
+- **Initial load:** ingests all historical data, running backwards from today to the earliest available date
+- **Present load:** ingests current and future data going forward
 
 ### Via SQL (advanced)
 
@@ -449,8 +450,8 @@ With cleaned events in Snowflake, you can:
 
 - **Build Looker / Tableau dashboards** directly against the `CLEAN_EVENTS` view
 - **Power a semantic layer** (dbt metrics, MetricFlow) for consistent KPI definitions across tools
-- **Export to a CDP** (Segment, RudderStack) for activation — e.g., trigger email flows when a user abandons cart
-- **Train ML models** — predict CLV, churn probability, or conversion likelihood using full event histories
+- **Export to a CDP** (Segment, RudderStack) for activation, e.g. to trigger email flows when a user abandons cart
+- **Train ML models:** predict CLV, churn probability, or conversion likelihood using full event histories
 
 ## Cost Considerations
 
@@ -467,13 +468,13 @@ With cleaned events in Snowflake, you can:
 
 ## Known Limitations
 
-- **GA4 only** — Universal Analytics is not and will not be supported
-- **No trial accounts** — connectors are blocked on Snowflake trials
-- **No government regions** — unavailable in restricted regions
-- **One GCP project per property** — switching the export to a different project requires reinstalling the connector
-- **Schema ownership** — the connector owns destination tables while installed; use the uninstall flow to transfer ownership if needed
-- **No custom date formats** — the connector will not work correctly if custom date formats are set on the account
-- **AUTOCOMMIT required** — must be enabled in any session interacting with the connector
+- **GA4 only:** Universal Analytics is not and will not be supported
+- **No trial accounts:** connectors are blocked on Snowflake trials
+- **No government regions:** unavailable in restricted regions
+- **One GCP project per property:** switching the export to a different project requires reinstalling the connector
+- **Schema ownership:** the connector owns destination tables while installed; use the uninstall flow to transfer ownership if needed
+- **No custom date formats:** the connector will not work correctly if custom date formats are set on the account
+- **AUTOCOMMIT required:** must be enabled in any session interacting with the connector
 
 ## Troubleshooting
 
@@ -491,6 +492,6 @@ With cleaned events in Snowflake, you can:
 
 ## Summary
 
-The GARD connector provides a fully managed pipeline from GA4's raw BigQuery export into Snowflake — no Python environments, no cron jobs, no infrastructure to maintain. It runs as a Snowflake Marketplace application with automatic schema mapping, incremental intraday loads, and configurable scheduling.
+The GARD connector provides a fully managed pipeline from GA4's raw BigQuery export into Snowflake, with no Python environments, cron jobs or infrastructure to maintain. It runs as a Snowflake Marketplace application with automatic schema mapping, incremental intraday loads, and configurable scheduling.
 
 Once the data is in your warehouse, you can join it with ad spend, CRM, and transactional data to build attribution models, ROAS dashboards, and ML features that the GA4 UI simply cannot provide. For any organisation spending meaningfully on digital advertising, the insight gained from raw event data far outweighs the setup effort.

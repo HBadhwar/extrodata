@@ -6,17 +6,17 @@ author: "Extrodata Team"
 category: "Architecture"
 description: "A pragmatic look at implementing an account-per-domain Data Mesh architecture for global enterprises, moving past the hype into production reality."
 reading_time: 12 min read
-featured_image: "/assets/images/data-cloud.jpg"
+featured_image: "/assets/images/graphics/network.svg"
 ---
 
 The concept of a Data Mesh is heavily marketed, but highly misunderstood. For the past few years, enterprise data teams have been sold on the promise of decentralized, domain-oriented data ownership. In theory, it eliminates the bottleneck of a centralized data engineering team. In practice, without strict architectural boundaries, a Data Mesh quickly devolves into a fragmented data swamp.
 
-Based on our experience delivering global data infrastructure for tier-one media holding companies, the most robust way to enforce these boundaries is through an **account-per-domain architecture**.
+In our experience of multi-region platforms in the media industry, the most reliable way to enforce these boundaries is through an **account-per-domain architecture**.
 
 ### What is Account-Per-Domain?
 Rather than relying purely on role-based access control (RBAC) within a single massive Snowflake or Databricks instance, the account-per-domain model physically isolates domains at the account or subscription level. 
 
-For example, Marketing, Finance, and Supply Chain do not just get different schemas—they get entirely separate compute environments and storage buckets. 
+For example, Marketing, Finance, and Supply Chain do not just get different schemas. They get entirely separate compute environments and storage buckets. 
 
 ### The Operational Advantages
 
@@ -30,13 +30,13 @@ In a monolithic warehouse, a bad deployment can lock tables or degrade performan
 The magic of modern platforms like Snowflake is zero-copy cloning and secure data sharing. Instead of building fragile ETL pipelines to move data from Marketing to Finance, the Marketing domain simply grants read access to a specific data product. Finance queries the live data without moving it, drastically reducing latency and storage costs.
 
 ### Where the Theory Breaks Down
-The hardest part of a Data Mesh isn't the technology—it's the master data management (MDM). If Marketing and Finance do not share a unified 'Golden Record' for a Customer ID, cross-domain sharing becomes useless. 
+The hardest part of a Data Mesh isn't the technology. It is master data management (MDM). If Marketing and Finance do not share a unified 'Golden Record' for a Customer ID, cross-domain sharing becomes useless. 
 
 Before you spin up isolated accounts, you must establish a centralized governance layer for reference data. A Data Mesh only works when everyone agrees on the definition of the entities they are sharing.
 
 ### Snowflake Data Mesh: A Practical Setup Guide
 
-Below is a production-ready reference implementation for bootstrapping an account-per-domain Data Mesh on Snowflake. Every code sample follows our internal templates and has been validated in enterprise deployments.
+The steps below outline how to set up an account-per-domain Data Mesh on Snowflake. Treat the code as a starting point, and adapt and test it for your own environment.
 
 #### Step 1: Provision Domain Accounts
 
@@ -86,7 +86,7 @@ ALTER SHARE customer_analytics_share ADD ACCOUNTS = ('FINANCE_DOMAIN_ACCOUNT', '
 
 #### Step 4: Consumer-Side Data Ingestion
 
-The consuming domain creates a database from the shared data product. This is a live view—no data is copied.
+The consuming domain creates a database from the shared data product. This is a live view, so no data is copied.
 
 ```sql
 -- FINANCE DOMAIN: Consume marketing customer segments

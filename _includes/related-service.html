@@ -1,0 +1,14 @@
+{% comment %} Links an article to its matching service. Override with related_service in the post's front matter. {% endcomment %}
+{% assign service_url = page.related_service %}
+{% unless service_url %}
+  {% case page.category %}
+    {% when 'Architecture', 'Data Strategy' %}{% assign service_url = '/data-strategy/' %}
+    {% when 'Data Engineering' %}{% assign service_url = '/data-engineering/' %}
+    {% when 'Analytics & BI' %}{% assign service_url = '/analytics-bi/' %}
+    {% when 'Cloud Platforms' %}{% assign service_url = '/cloud-data-platforms/' %}
+  {% endcase %}
+{% endunless %}
+{% assign service = site.pages | where: 'url', service_url | first %}
+{% if service_url and service %}
+<p class="related-service">Related service: <a href="{{ service_url | relative_url }}">{{ service.hero_title }}</a></p>
+{% endif %}

@@ -1,132 +1,71 @@
 ---
 layout: page
-title: "AI & Data Case Studies"
-hero_title: "Real Results, Measurable Impact"
-hero_subtitle: "See how Extrodata has helped organisations transform their data and AI capabilities."
-description: "Case studies from Extrodata's work across Financial Services, Healthcare, Retail, Manufacturing, and Public Sector."
+title: "Data Platform & AI Project Examples"
+hero_title: "Problems We Know How to Solve"
+hero_subtitle: "A few examples of the work we do, and what changed as a result."
+description: "Examples of data platform, migration, banking data and data lineage work drawn from the experience of Extrodata's leadership."
 permalink: /case-studies/
-reading_time: 5 min read
+reading_time: 3 min read
 ---
 
-<!-- ═══════════════════════════════════════════════════════
-     1. FEATURED CASE STUDY — split layout (homepage hero case)
-     ═══════════════════════════════════════════════════════ -->
+<!-- Examples come from leadership experience, including work before Extrodata.
+     Keep them anonymous, and add figures only when they can be evidenced. -->
 <section class="section">
   <div class="container">
-    <div class="case-study-split reveal">
+    <p class="section-note">These examples come from our leadership's experience. We keep client names private.</p>
 
-      <!-- Left: Metrics card -->
-      <div class="case-study-card">
-        <span class="badge">Financial Services</span>
-        <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-top:var(--space-4);margin-bottom:var(--space-2);">Tier 1 Bank — Regulatory Reporting Automation</h3>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.6;">A leading UK bank needed to modernise its regulatory reporting pipeline, which relied on manual Excel processes across 12 business units.</p>
-        <div class="case-study-metrics">
-          <div class="metric">
-            <span class="metric__value">42%</span>
-            <span class="metric__label">Faster reporting</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">£2.3M</span>
-            <span class="metric__label">Annual savings</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">600+</span>
-            <span class="metric__label">Hours saved per quarter</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">12</span>
-            <span class="metric__label">Business units consolidated</span>
-          </div>
-        </div>
+    <article class="example example--featured">
+      <div class="example__panel on-dark">
+        <span class="badge">Media &amp; Advertising</span>
+        <h2>One Data Platform Across Three Regions</h2>
+        <p>Teams in the UK, Singapore and the US working from the same live data.</p>
       </div>
-
-      <!-- Right: Narrative -->
-      <div>
-        <h4 style="font-family:var(--font-display);margin-bottom:var(--space-3);">The Challenge</h4>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.7;margin-bottom:var(--space-5);">Regulatory returns were compiled manually from disparate source systems, creating operational risk and leaving no capacity for analysis. The bank needed a reliable, auditable pipeline that could scale with increasing regulatory demands.</p>
-        <h4 style="font-family:var(--font-display);margin-bottom:var(--space-3);">Our Approach</h4>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.7;margin-bottom:var(--space-5);">We designed and deployed an automated data pipeline using dbt and Snowflake, with built-in quality checks and lineage tracking. Extrodata embedded senior engineers alongside the bank's existing team for knowledge transfer.</p>
-        <h4 style="font-family:var(--font-display);margin-bottom:var(--space-3);">The Outcome</h4>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.7;">Reporting cycles shortened from weeks to days. The team now uses freed capacity for predictive analysis rather than data wrangling — and the solution has been extended to cover additional regulatory frameworks.</p>
+      <div class="example__story">
+        <h3>The problem</h3>
+        <p>A global media group needed regional teams to report on advertising performance consistently, without waiting on one central team or copying data between clouds.</p>
+        <h3>The approach</h3>
+        <p>Each business area was given its own governed space on a shared Snowflake platform, known as a data mesh. Security, data quality checks and automated releases were built in from the start.</p>
+        <h3>What changed</h3>
+        <p>Regions could share live data without copying it, which cut cross-cloud costs. Reusable patterns made it quicker to bring new business areas on board.</p>
       </div>
-
-    </div>
+    </article>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     2. ADDITIONAL CASE STUDIES — 3-column grid
-     ═══════════════════════════════════════════════════════ -->
 <section class="section" style="background:var(--color-surface);">
   <div class="container">
-    <h2 class="reveal" style="text-align:center;margin-bottom:var(--space-8);">More Case Studies</h2>
+    <h2 class="reveal" style="margin-bottom:var(--space-8);">More Examples</h2>
     <div class="cases-grid">
 
-      <!-- Case 2: Healthcare -->
-      <div class="case-card reveal">
-        <div class="case-card__image">
-          <img src="{{ '/assets/images/cybersecurity-image.jpg' | relative_url }}" alt="Patient flow prediction system" loading="lazy">
+      <article class="card reveal">
+        <div class="card__graphic"><img src="{{ '/assets/images/graphics/cloud.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
+        <div class="card__content">
+          <span class="badge">Gaming &amp; Betting</span>
+          <h3 class="card__heading">Moving to a New Cloud Data Platform</h3>
+          <p class="card__body">A large operator was moving its data from Google Cloud to Snowflake. We planned the platform, security and cost controls along with the migration, so the business carried on with very little disruption. Marketing teams also gained a single view of campaign performance.</p>
         </div>
-        <span class="badge">Healthcare</span>
-        <h3 style="font-family:var(--font-display);font-size:var(--text-lg);margin-top:var(--space-4);margin-bottom:var(--space-3);">NHS Trust — Patient Flow Prediction</h3>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.6;">Deployed a machine learning model that predicts patient admission rates 72 hours in advance, enabling proactive staffing and bed management across three hospital sites.</p>
-        <div class="case-card__metrics">
-          <div class="metric">
-            <span class="metric__value">94%</span>
-            <span class="metric__label">Model accuracy</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">15%</span>
-            <span class="metric__label">Bed utilisation improvement</span>
-          </div>
-        </div>
-      </div>
+      </article>
 
-      <!-- Case 3: Retail -->
-      <div class="case-card reveal">
-        <div class="case-card__image">
-          <img src="{{ '/assets/images/data-analytics-banner.jpg' | relative_url }}" alt="Unified customer data platform" loading="lazy">
+      <article class="card reveal">
+        <div class="card__graphic"><img src="{{ '/assets/images/graphics/engineering.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
+        <div class="card__content">
+          <span class="badge">Financial Services</span>
+          <h3 class="card__heading">Card Data That Meets PCI-DSS</h3>
+          <p class="card__body">A UK financial institution needed to hold credit card data safely and show it to customers. The answer was a PCI-DSS compliant data store with secure APIs on top, and controls that auditors could follow from end to end.</p>
         </div>
-        <span class="badge">Retail</span>
-        <h3 style="font-family:var(--font-display);font-size:var(--text-lg);margin-top:var(--space-4);margin-bottom:var(--space-3);">Global Retailer — Unified Customer Data Platform</h3>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.6;">Consolidated customer data from 8 systems into a single Databricks lakehouse, powering real-time personalisation across web, mobile, and in-store channels.</p>
-        <div class="case-card__metrics">
-          <div class="metric">
-            <span class="metric__value">3.2x</span>
-            <span class="metric__label">ROI on marketing spend</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">60 days</span>
-            <span class="metric__label">Time to production</span>
-          </div>
-        </div>
-      </div>
+      </article>
 
-      <!-- Case 4: Manufacturing -->
-      <div class="case-card reveal">
-        <div class="case-card__image">
-          <img src="{{ '/assets/images/data-eng-banner.jpg' | relative_url }}" alt="Predictive maintenance system" loading="lazy">
+      <article class="card reveal">
+        <div class="card__graphic"><img src="{{ '/assets/images/graphics/network.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
+        <div class="card__content">
+          <span class="badge">Data &amp; AI</span>
+          <h3 class="card__heading">Knowing What a Change Will Break</h3>
+          <p class="card__body">Data teams often can't tell which reports depend on a column until something goes wrong. We created a tool that traces each column from source to report, then uses AI to explain the effect of a change in plain English. It is already in use at client organisations.</p>
         </div>
-        <span class="badge">Manufacturing</span>
-        <h3 style="font-family:var(--font-display);font-size:var(--text-lg);margin-top:var(--space-4);margin-bottom:var(--space-3);">Automotive Supplier — Predictive Maintenance</h3>
-        <p style="color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.6;">Implemented IoT sensor data pipelines and anomaly detection models across 200+ production machines, reducing unplanned downtime and improving quality yields.</p>
-        <div class="case-card__metrics">
-          <div class="metric">
-            <span class="metric__value">35%</span>
-            <span class="metric__label">Downtime reduction</span>
-          </div>
-          <div class="metric">
-            <span class="metric__value">£1.8M</span>
-            <span class="metric__label">Annual savings</span>
-          </div>
-        </div>
-      </div>
+      </article>
 
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     3. CTA BANNER
-     ═══════════════════════════════════════════════════════ -->
-{% include cta-banner.html heading="Have a challenge we could help with?" cta_text="Book a Discovery Call" cta_url="/contact/" %}
+{% include cta-banner.html heading="Working on something similar?" cta_text="Book a Discovery Call" cta_url="/contact/" %}

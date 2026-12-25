@@ -30,6 +30,7 @@ layout: default
   </div>
   <div class="post-article__content container">
     {{ content }}
+    {% include related-service.html %}
   </div>
 </article>
 {% else %}
@@ -56,6 +57,7 @@ layout: default
   </header>
   <div class="post-article__content">
     {{ content }}
+    {% include related-service.html %}
   </div>
 </article>
 {% endif %}

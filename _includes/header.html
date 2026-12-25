@@ -1,7 +1,8 @@
 <header class="site-header" id="site-header">
   <div class="header-inner">
-    <a href="{{ '/' | relative_url }}" class="logo" aria-label="Extrodata — Home">
-      <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="Extrodata Logo" class="header-logo" width="380" height="50">
+    <a href="{{ '/' | relative_url }}" class="logo" aria-label="Extrodata home">
+      <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="Extrodata Logo" class="header-logo header-logo--light" width="380" height="50">
+      <img src="{{ '/assets/images/logo-dark.svg' | relative_url }}" alt="Extrodata Logo" class="header-logo header-logo--dark" width="380" height="50">
     </a>
 
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
@@ -13,24 +14,37 @@
     <nav id="primary-nav" class="site-nav" aria-label="Primary Navigation">
       <ul class="nav-links">
         <li><a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' %} active{% endif %}">Home</a></li>
-        <li><a href="{{ '/ai-capabilities/' | relative_url }}" class="nav-link{% if page.url == '/ai-capabilities/' %} active{% endif %}">AI Capabilities</a></li>
+
+        <!-- AI Capabilities dropdown -->
+        <li class="nav-dropdown{% if page.url contains '/ai-capabilities/' %} active-parent{% endif %}">
+          <a href="{{ '/ai-capabilities/' | relative_url }}" class="nav-link nav-dropdown__trigger{% if page.url contains '/ai-capabilities/' %} active{% endif %}">
+            AI Capabilities <i data-lucide="chevron-down" style="width:14px;height:14px;"></i>
+          </a>
+          <ul class="nav-dropdown__menu">
+            <li><a href="{{ '/ai-capabilities/#generative-ai' | relative_url }}">Generative AI</a></li>
+            <li><a href="{{ '/ai-capabilities/data-agents/' | relative_url }}">Data Agents</a></li>
+            <li><a href="{{ '/ai-capabilities/data-agents/#automated-reporting' | relative_url }}">Automated Reporting</a></li>
+            <li><a href="{{ '/ai-capabilities/#predictive-analytics' | relative_url }}">Predictive Analytics</a></li>
+            <li><a href="{{ '/ai-capabilities/#mlops' | relative_url }}">MLOps &amp; Monitoring</a></li>
+            <li><a href="{{ '/ai-capabilities/#responsible-ai' | relative_url }}">Responsible AI</a></li>
+          </ul>
+        </li>
 
         <!-- Services dropdown -->
-        <li class="nav-dropdown{% if page.url == '/services/' or page.url == '/data-strategy/' or page.url == '/data-engineering/' or page.url == '/analytics-bi/' or page.url == '/ai-machine-learning/' or page.url == '/cloud-data-platforms/' %} active-parent{% endif %}">
-          <a href="{{ '/services/' | relative_url }}" class="nav-link nav-dropdown__trigger{% if page.url == '/services/' or page.url == '/data-strategy/' or page.url == '/data-engineering/' or page.url == '/analytics-bi/' or page.url == '/ai-machine-learning/' or page.url == '/cloud-data-platforms/' %} active{% endif %}">
+        <li class="nav-dropdown{% if page.url == '/services/' or page.url == '/data-strategy/' or page.url == '/data-engineering/' or page.url == '/analytics-bi/' or page.url == '/cloud-data-platforms/' %} active-parent{% endif %}">
+          <a href="{{ '/services/' | relative_url }}" class="nav-link nav-dropdown__trigger{% if page.url == '/services/' or page.url == '/data-strategy/' or page.url == '/data-engineering/' or page.url == '/analytics-bi/' or page.url == '/cloud-data-platforms/' %} active{% endif %}">
             Services <i data-lucide="chevron-down" style="width:14px;height:14px;"></i>
           </a>
           <ul class="nav-dropdown__menu">
             <li><a href="{{ '/data-strategy/' | relative_url }}">Data Strategy &amp; Architecture</a></li>
             <li><a href="{{ '/data-engineering/' | relative_url }}">Data Engineering &amp; Pipelines</a></li>
             <li><a href="{{ '/analytics-bi/' | relative_url }}">Analytics &amp; BI</a></li>
-            <li><a href="{{ '/ai-machine-learning/' | relative_url }}">AI &amp; Machine Learning</a></li>
             <li><a href="{{ '/cloud-data-platforms/' | relative_url }}">Cloud Data Platforms</a></li>
           </ul>
         </li>
 
         <li><a href="{{ '/industries/' | relative_url }}" class="nav-link{% if page.url == '/industries/' %} active{% endif %}">Industries</a></li>
-        <li><a href="{{ '/case-studies/' | relative_url }}" class="nav-link{% if page.url == '/case-studies/' %} active{% endif %}">Case Studies</a></li>
+        <li><a href="{{ '/case-studies/' | relative_url }}" class="nav-link{% if page.url == '/case-studies/' %} active{% endif %}">Experience</a></li>
         <li><a href="{{ '/insights/' | relative_url }}" class="nav-link{% if page.url == '/insights/' or page.url contains '/blog/' %} active{% endif %}">Insights</a></li>
         <li><a href="{{ '/about/' | relative_url }}" class="nav-link{% if page.url == '/about/' %} active{% endif %}">About</a></li>
         <li><a href="{{ '/contact/' | relative_url }}" class="nav-link{% if page.url == '/contact/' %} active{% endif %}">Contact</a></li>
@@ -50,15 +64,15 @@
   <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true">
     <ul class="mobile-nav-links">
       <li><a href="{{ '/' | relative_url }}" class="mobile-nav-link{% if page.url == '/' %} active{% endif %}">Home</a></li>
-      <li><a href="{{ '/ai-capabilities/' | relative_url }}" class="mobile-nav-link{% if page.url == '/ai-capabilities/' %} active{% endif %}">AI Capabilities</a></li>
+      <li><a href="{{ '/ai-capabilities/' | relative_url }}" class="mobile-nav-link mobile-nav-link--section{% if page.url == '/ai-capabilities/' %} active{% endif %}">AI Capabilities</a></li>
+      <li class="mobile-nav-sub"><a href="{{ '/ai-capabilities/data-agents/' | relative_url }}" class="mobile-nav-link">Data Agents</a></li>
       <li><a href="{{ '/services/' | relative_url }}" class="mobile-nav-link mobile-nav-link--section{% if page.url == '/services/' %} active{% endif %}">Services</a></li>
       <li class="mobile-nav-sub"><a href="{{ '/data-strategy/' | relative_url }}" class="mobile-nav-link">Data Strategy &amp; Architecture</a></li>
       <li class="mobile-nav-sub"><a href="{{ '/data-engineering/' | relative_url }}" class="mobile-nav-link">Data Engineering &amp; Pipelines</a></li>
       <li class="mobile-nav-sub"><a href="{{ '/analytics-bi/' | relative_url }}" class="mobile-nav-link">Analytics &amp; BI</a></li>
-      <li class="mobile-nav-sub"><a href="{{ '/ai-machine-learning/' | relative_url }}" class="mobile-nav-link">AI &amp; Machine Learning</a></li>
       <li class="mobile-nav-sub"><a href="{{ '/cloud-data-platforms/' | relative_url }}" class="mobile-nav-link">Cloud Data Platforms</a></li>
       <li><a href="{{ '/industries/' | relative_url }}" class="mobile-nav-link{% if page.url == '/industries/' %} active{% endif %}">Industries</a></li>
-      <li><a href="{{ '/case-studies/' | relative_url }}" class="mobile-nav-link{% if page.url == '/case-studies/' %} active{% endif %}">Case Studies</a></li>
+      <li><a href="{{ '/case-studies/' | relative_url }}" class="mobile-nav-link{% if page.url == '/case-studies/' %} active{% endif %}">Experience</a></li>
       <li><a href="{{ '/insights/' | relative_url }}" class="mobile-nav-link{% if page.url == '/insights/' or page.url contains '/blog/' %} active{% endif %}">Insights</a></li>
       <li><a href="{{ '/about/' | relative_url }}" class="mobile-nav-link{% if page.url == '/about/' %} active{% endif %}">About</a></li>
       <li><a href="{{ '/contact/' | relative_url }}" class="mobile-nav-link{% if page.url == '/contact/' %} active{% endif %}">Contact</a></li>
