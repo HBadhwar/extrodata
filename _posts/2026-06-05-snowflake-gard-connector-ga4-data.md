@@ -29,24 +29,24 @@ The "raw" GA4 export (via BigQuery linkage) gives you the underlying `events` ta
 }
 ```
 
-Unlike the GA4 UI reports (which aggregate and sample), the raw BigQuery export is **unsampled, unaggregated, and contains every parameter**, which makes it the source of truth for advanced analytics.
+Unlike the GA4 UI reports (which are aggregated, and can be sampled on large queries), the raw BigQuery export is **unsampled, unaggregated, and contains every parameter**, which makes it the source of truth for advanced analytics.
 
 ### Why This Matters for Media & Advertising
 
 | Capability | GA4 UI Reports | Raw BigQuery Export |
 |---|---|---|
-| Unsampled data | No (samples >100K events) | Yes |
+| Unsampled data | Can be sampled above 10M events per query (standard properties) | Yes |
 | Custom event parameters | Limited | Full access |
-| User-level attribution | Session-based only | Event-level, cross-channel |
-| Ad spend reconciliation | Manual export | Automated joins |
-| Incrementality testing | Not available | Full control |
-| Lookback windows | Fixed (24h GAClicks) | Configurable (up to 90 days) |
+| User-level attribution | GA4's built-in attribution models | Event-level, with your own model |
+| Ad spend reconciliation | Inside GA4 only | SQL joins to any spend data you load |
+| Incrementality testing | Not built in | Your own cohorts and holdout groups |
+| Lookback windows | 30, 60 or 90 days (7 or 30 for first visits) | Any window your data covers |
 
 <table class="comparison-table"></table>
 
 For media buyers and performance marketers, raw GA4 data enables:
 
-- **True last-touch and multi-touch attribution** by joining click IDs (`gclid`, `gbraid`, `wbraid`) back to ad platform spend data
+- **True last-touch and multi-touch attribution** by joining click IDs (`gclid`) and campaign IDs back to ad platform data. Google does not include `gbraid` and `wbraid` in the BigQuery export
 - **Return on Ad Spend (ROAS)** calculated at the campaign, ad set, or keyword level as well as the channel level
 - **Incrementality measurement** by comparing converted user cohorts against holdout groups
 - **Customer Lifetime Value (CLV) modelling** using full event histories rather than aggregated sessions
@@ -62,7 +62,7 @@ Key features:
 - **Multiple export types:** supports Daily, Fresh Daily (GA360), Intraday (streaming), and User data tables
 - **Automatic schema mapping:** creates flattened views alongside raw VARIANT tables
 - **Incremental intraday loads:** near-real-time data with 8-hour default sync intervals
-- **Configurable scheduling:** adjust sync frequency via Snowflake Tasks
+- **Configurable scheduling:** choose a preset interval or set a custom schedule
 
 ### Architecture Overview
 
@@ -97,7 +97,7 @@ If you're not using ACCOUNTADMIN, your role needs:
 1. In GA4, go to **Admin → Product Linking → BigQuery Links**
 2. Click **Link** and select your Google Cloud project
 3. Choose the export type(s):
-   - **Daily:** `events_XXXXXX` tables, created once per day (available for all GA4 properties)
+   - **Daily:** `events_XXXXXX` tables, created once per day (standard properties are limited to 1 million events per day)
    - **Fresh Daily:** `events_fresh_XXXXXX` tables, refreshed up to hourly (GA360 only)
    - **Streaming:** `events_intraday_XXXXXX` table, continuous export throughout the day
    - **Users:** `users_XXXXXX` and `pseudonymous_users_XXXXXX` tables
@@ -116,10 +116,12 @@ gcloud iam service-accounts create ga4-snowflake-connector \
   --display-name="GA4 to Snowflake Connector" \
   --project=YOUR_PROJECT_ID
 
-# Grant BigQuery read access
-gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
-  --member="serviceAccount:ga4-snowflake-connector@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
-  --role="roles/bigquery.dataViewer"
+# Grant the three BigQuery roles the connector needs
+for ROLE in bigquery.dataViewer bigquery.readSessionUser bigquery.jobUser; do
+  gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
+    --member="serviceAccount:ga4-snowflake-connector@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/$ROLE"
+done
 
 # Download the key file
 gcloud iam service-accounts keys create sa-key.json \
@@ -150,7 +152,7 @@ You'll need the **client email** and **private key** from this file during conne
 
 ## Step 4: Configure the Connector
 
-Access the connector at **Catalog → Apps → Snowflake Connector for Google Analytics Raw Data**. A configuration wizard will guide you through the setup.
+Access the connector at **Apps → Snowflake Connector for Google Analytics Raw Data**. A configuration wizard will guide you through the setup.
 
 ### 4A: Warehouse, Database, Schema, and Role
 
@@ -190,7 +192,7 @@ The connector verifies it can access your GA4 data in BigQuery. On success, you 
 
 ### Via Snowsight UI
 
-1. Navigate to **Catalog → Apps → GARD Connector**
+1. Navigate to **Apps → Snowflake Connector for Google Analytics Raw Data**
 2. Go to the **Data Sync** section
 3. You'll see a list of all available GA4 properties in your authorised GCP project
 4. Select the checkbox next to each property you want to ingest
@@ -309,12 +311,12 @@ LIMIT 20;
 
 -- Check click ID capture for attribution
 SELECT
-  param.key AS click_param,
-  COUNT(*) AS with_click_id
-FROM dest_db.dest_schema.ANALYTICS_12345__VIEW e,
-LATERAL FLATTEN(input => e.EVENT_PARAMS) param
-WHERE param.value:key::STRING IN ('gclid', 'gbraid', 'wbraid')
-GROUP BY 1;
+  SOURCE_TABLE_DATE AS event_date,
+  COUNT(*) AS events_with_gclid
+FROM dest_db.dest_schema.ANALYTICS_12345
+WHERE RAW:collected_traffic_source:gclid::STRING IS NOT NULL
+GROUP BY 1
+ORDER BY 1 DESC;
 ```
 
 ## Ingestion Scheduling and Reloads
@@ -325,7 +327,13 @@ The connector runs a Snowflake Task that checks for new BigQuery tables every **
 
 ```sql
 -- Change sync interval to every 4 hours
-CALL CONFIGURE_INGESTION_INTERVAL(INTERVAL_HOURS => 4);
+CALL CONFIGURE_INGESTION_INTERVAL('EVERY_4_HOURS');
+
+-- List the preset intervals
+CALL LIST_SUPPORTED_INGESTION_INTERVALS();
+
+-- Or set a custom schedule: cron expression (UTC) and interval in minutes
+CALL CONFIGURE_CUSTOM_INGESTION_SCHEDULE('0 6 * * *', 1440);
 ```
 
 ### Intraday (Streaming) Behaviour
@@ -356,78 +364,92 @@ SELECT * FROM PUBLIC.ONGOING_RELOADS;
 CALL CANCEL_RELOAD_PROPERTY('<load_id>');
 ```
 
-> Google can update daily tables for up to 72 hours after creation. The connector automatically reloads tables within this window. Updates after 72 hours require a manual reload.
+> Google can update daily tables for up to 72 hours after creation. The connector reloads each table after 72 hours to pick these changes up. Later updates require a manual reload.
 
 ## Using GA4 Data in Downstream Systems
 
 ### Build a Cleaned Events View
 
-The flattened view gives you top-level columns, but `EVENT_PARAMS` is still an array that needs flattening for practical use:
+The flattened view gives you top-level columns. For one column per event parameter, read the raw table and flatten the `event_params` array. This view keeps one row per event:
 
 ```sql
 CREATE OR REPLACE VIEW dest_db.dest_schema.CLEAN_EVENTS AS
 SELECT
-  EVENT_DATE,
-  EVENT_TIMESTAMP,
-  EVENT_NAME,
-  USER_PSEUDO_ID,
-  PLATFORM,
-  -- Flatten common parameters
-  MAX(CASE WHEN param.key = 'page_location' THEN param.value:string_value::STRING END) AS page_url,
-  MAX(CASE WHEN param.key = 'page_title' THEN param.value:string_value::STRING END) AS page_title,
-  MAX(CASE WHEN param.key = 'session_id' THEN param.value:int_value::NUMBER END) AS session_id,
-  MAX(CASE WHEN param.key = 'transaction_id' THEN param.value:string_value::STRING END) AS transaction_id,
-  MAX(CASE WHEN param.key = 'value' THEN param.value:double_value::FLOAT END) AS event_value,
-  MAX(CASE WHEN param.key = 'currency' THEN param.value:string_value::STRING END) AS currency,
-  -- Click attribution IDs
-  MAX(CASE WHEN param.key = 'gclid' THEN param.value:string_value::STRING END) AS gclid,
-  MAX(CASE WHEN param.key = 'gbraid' THEN param.value:string_value::STRING END) AS gbraid,
-  MAX(CASE WHEN param.key = 'wbraid' THEN param.value:string_value::STRING END) AS wbraid,
-  -- Traffic source
-  MAX(CASE WHEN param.key = 'google_campaign_id' THEN param.value:string_value::STRING END) AS campaign_id,
-  MAX(CASE WHEN param.key = 'google_campaign_name' THEN param.value:string_value::STRING END) AS campaign_name,
-  MAX(CASE WHEN param.key = 'medium' THEN param.value:string_value::STRING END) AS medium,
-  MAX(CASE WHEN param.key = 'source' THEN param.value:string_value::STRING END) AS source,
-  MAX(CASE WHEN param.key = 'term' THEN param.value:string_value::STRING END) AS term
-FROM dest_db.dest_schema.ANALYTICS_12345__VIEW,
-LATERAL FLATTEN(input => EVENT_PARAMS) param
-GROUP BY 1, 2, 3, 4, 5;
+  ANY_VALUE(e.SOURCE_TABLE_DATE) AS event_date,
+  TO_TIMESTAMP_NTZ(ANY_VALUE(e.RAW:event_timestamp::NUMBER), 6) AS event_timestamp,
+  ANY_VALUE(e.RAW:event_name::STRING) AS event_name,
+  ANY_VALUE(e.RAW:user_pseudo_id::STRING) AS user_pseudo_id,
+  ANY_VALUE(e.RAW:platform::STRING) AS platform,
+  -- One column per event parameter
+  MAX(IFF(p.value:key::STRING = 'page_location', p.value:value:string_value::STRING, NULL)) AS page_url,
+  MAX(IFF(p.value:key::STRING = 'page_title', p.value:value:string_value::STRING, NULL)) AS page_title,
+  MAX(IFF(p.value:key::STRING = 'ga_session_id', p.value:value:int_value::NUMBER, NULL)) AS session_id,
+  MAX(IFF(p.value:key::STRING = 'transaction_id', p.value:value:string_value::STRING, NULL)) AS transaction_id,
+  MAX(IFF(p.value:key::STRING = 'currency', p.value:value:string_value::STRING, NULL)) AS currency,
+  -- GA4 can store "value" as a double or an integer
+  MAX(IFF(p.value:key::STRING = 'value',
+      COALESCE(p.value:value:double_value::FLOAT, p.value:value:int_value::FLOAT), NULL)) AS event_value,
+  -- Click ID collected with the event
+  ANY_VALUE(e.RAW:collected_traffic_source:gclid::STRING) AS gclid,
+  -- Last-click traffic source for the session
+  ANY_VALUE(e.RAW:session_traffic_source_last_click:google_ads_campaign:campaign_id::STRING) AS campaign_id,
+  ANY_VALUE(e.RAW:session_traffic_source_last_click:google_ads_campaign:campaign_name::STRING) AS campaign_name,
+  ANY_VALUE(e.RAW:session_traffic_source_last_click:manual_campaign:source::STRING) AS source,
+  ANY_VALUE(e.RAW:session_traffic_source_last_click:manual_campaign:medium::STRING) AS medium,
+  ANY_VALUE(e.RAW:session_traffic_source_last_click:manual_campaign:term::STRING) AS term
+FROM dest_db.dest_schema.ANALYTICS_12345 e,
+LATERAL FLATTEN(input => e.RAW:event_params, OUTER => TRUE) p
+WHERE e.INGESTION_COMPLETE
+-- p.SEQ identifies the source row, so events are never merged together
+GROUP BY p.SEQ;
 ```
 
 ### Join With Ad Spend Data
 
-Load your Google Ads or Meta Ads spend data into Snowflake and join on click IDs:
+Load your ad spend data into Snowflake and join on campaign ID. Total each side before joining, so spend is not counted more than once. This example uses Google Ads, and assumes a daily spend table and a single currency:
 
 ```sql
--- ROAS by campaign
+-- ROAS by campaign, last 30 days
+WITH revenue AS (
+  SELECT
+    campaign_id,
+    SUM(event_value) AS revenue,
+    COUNT(DISTINCT user_pseudo_id) AS purchasers
+  FROM dest_db.dest_schema.CLEAN_EVENTS
+  WHERE event_name = 'purchase'
+    AND event_date >= DATEADD('day', -30, CURRENT_DATE())
+  GROUP BY campaign_id
+),
+spend AS (
+  SELECT
+    campaign_id::STRING AS campaign_id,
+    MAX(campaign_name) AS campaign_name,
+    SUM(cost) AS ad_spend
+  FROM marketing.google_ads_spend
+  WHERE spend_date >= DATEADD('day', -30, CURRENT_DATE())
+  GROUP BY 1
+)
 SELECT
-  c.campaign_name,
-  SUM(CASE WHEN e.event_name = 'purchase' THEN e.event_value ELSE 0 END) AS revenue,
-  s.total_cost AS ad_spend,
-  COUNT(DISTINCT CASE WHEN e.event_name = 'purchase' THEN e.user_pseudo_id END) AS purchasers,
-  CASE
-    WHEN s.total_cost > 0
-    THEN SUM(CASE WHEN e.event_name = 'purchase' THEN e.event_value ELSE 0 END) / s.total_cost
-    ELSE NULL
-  END AS roas
-FROM dest_db.dest_schema.CLEAN_EVENTS e
-LEFT JOIN marketing.google_ads_campaigns c
-  ON e.campaign_id = c.campaign_id
-LEFT JOIN marketing.google_ads_spend s
-  ON e.campaign_id = s.campaign_id
-  AND e.event_date = s.date
-WHERE e.gclid IS NOT NULL
-GROUP BY 1, 3;
+  s.campaign_name,
+  COALESCE(r.revenue, 0) AS revenue,
+  s.ad_spend,
+  COALESCE(r.purchasers, 0) AS purchasers,
+  COALESCE(r.revenue, 0) / NULLIF(s.ad_spend, 0) AS roas
+FROM spend s
+LEFT JOIN revenue r
+  ON r.campaign_id = s.campaign_id
+ORDER BY roas DESC NULLS LAST;
 ```
 
 ### Conversion Funnel Analysis
 
 ```sql
--- Funnel: landing → product view → add to cart → purchase
+-- Funnel: visit → product view → add to cart → purchase
+-- Counts users who reached each step, without checking the order
 WITH steps AS (
   SELECT
     USER_PSEUDO_ID,
-    MAX(CASE WHEN EVENT_NAME = 'first_visit' THEN 1 ELSE 0 END) AS landed,
+    MAX(CASE WHEN EVENT_NAME = 'session_start' THEN 1 ELSE 0 END) AS visited,
     MAX(CASE WHEN EVENT_NAME = 'view_item' THEN 1 ELSE 0 END) AS viewed_product,
     MAX(CASE WHEN EVENT_NAME = 'add_to_cart' THEN 1 ELSE 0 END) AS added_to_cart,
     MAX(CASE WHEN EVENT_NAME = 'purchase' THEN 1 ELSE 0 END) AS purchased
@@ -436,11 +458,11 @@ WITH steps AS (
   GROUP BY 1
 )
 SELECT
-  SUM(landed) AS step_1_landed,
+  SUM(visited) AS step_1_visited,
   SUM(viewed_product) AS step_2_viewed,
   SUM(added_to_cart) AS step_3_cart,
   SUM(purchased) AS step_4_purchase,
-  SUM(purchased) * 100.0 / NULLIF(SUM(landed), 0) AS overall_conversion_rate
+  SUM(purchased) * 100.0 / NULLIF(SUM(visited), 0) AS overall_conversion_rate
 FROM steps;
 ```
 
@@ -455,14 +477,16 @@ With cleaned events in Snowflake, you can:
 
 ## Cost Considerations
 
-| Component | Estimated Cost | Notes |
+| Component | How it is charged | Notes |
 |---|---|---|
-| BigQuery export | $0 | Free with GA4 standard linkage |
-| BigQuery Storage API reads | ~$5-20/month | Depends on event volume; connector reads efficiently |
-| Snowflake storage | ~$23/TB/month | Raw events compress well (~40:1 ratio) |
-| Snowflake compute (X-Small warehouse) | ~$3/hour active | Only runs during scheduled syncs |
-| Connector licensing | Check Marketplace | May have per-property or flat pricing |
-| **Total (typical mid-size site)** | **~$100-300/month** | For 1M+ events/day |
+| BigQuery daily export | No streaming charge | BigQuery storage is charged beyond the free tier |
+| BigQuery streaming export | $0.05 per GB | About 600,000 events per GB, according to Google |
+| BigQuery Storage Read API | Per volume of data read | Monthly free allowance; network charges can apply |
+| Snowflake storage | Per TB per month | Rate depends on your region and contract |
+| Snowflake compute | 1 credit per hour for an X-Small warehouse | Only while the warehouse is running; credit price depends on edition and region |
+| Connector licensing | Check Marketplace | Confirm the current terms before you install |
+
+Total cost depends mainly on event volume and sync frequency. A dedicated warehouse with a resource monitor makes the connector's compute easy to track and cap.
 
 <table class="cost-table"></table>
 
@@ -480,12 +504,12 @@ With cleaned events in Snowflake, you can:
 
 | Symptom | Fix |
 |---|---|
-| `LIST_GA_PROPERTIES()` returns no results | Verify BigQuery export is configured and data has appeared (can take up to 24 hours); check service account roles |
+| `LIST_GA_PROPERTIES()` returns no results | Verify BigQuery export is configured and data has appeared (can take up to 24 hours); check the service account has all three BigQuery roles |
 | Authentication fails | For service accounts, ensure you removed the PEM header/footer and `\n` from the private key; for OAuth, verify redirect URIs |
 | `INGESTION_COMPLETE` stays `FALSE` | The intraday table is still being populated; wait for the next sync cycle or check BigQuery for new data |
-| Missing event parameters | GA4 only exports parameters marked as events in property settings; enable custom definitions in GA4 Admin |
-| Slow initial load | Use a larger warehouse for the connector; the initial load runs backwards through all historical data |
-| Click IDs not captured | Ensure enhanced measurement is enabled in GA4 and relevant parameters are collected |
+| Missing event parameters | Check that the tag sends the parameter with the event, using DebugView in GA4 |
+| Slow initial load | Try increasing the connector warehouse size gradually; the initial load runs backwards through all historical data |
+| Click IDs not captured | Check that auto-tagging is on in Google Ads and that redirects keep the `gclid` parameter |
 | Connector errors after schema change | If a BigQuery column type changes, the existing view column is changed to `VARIANT`; check the view definition |
 
 <table class="comparison-table"></table>
