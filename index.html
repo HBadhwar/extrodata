@@ -60,8 +60,21 @@ reading_time: 4 min read
         <a href="{{ '/services/' | relative_url }}" class="card__link">View all services <span>&rarr;</span></a>
       </div>
 
-      <!-- Card 1 — Data Strategy & Architecture -->
+      <!-- Card 1 — AI & Machine Learning (featured) -->
       <div class="card reveal-stagger" data-stagger="0">
+        <div class="card__graphic"><img src="{{ '/assets/images/graphics/ai.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
+        <div class="card__content">
+          <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
+            <i data-lucide="brain-circuit" style="width:28px;height:28px;color:var(--color-primary);"></i>
+            <h3 class="card__heading" style="margin-bottom:0;">AI Capabilities</h3>
+          </div>
+          <p class="card__body">We move AI from experiment to production, building models that solve real business problems, with the data foundations and MLOps discipline to sustain them.</p>
+          <a href="{{ '/ai-capabilities/' | relative_url }}" class="card__link">Learn more <span>&rarr;</span></a>
+        </div>
+      </div>
+
+      <!-- Card 2 — Data Strategy & Architecture -->
+      <div class="card reveal-stagger" data-stagger="1">
         <div class="card__graphic"><img src="{{ '/assets/images/graphics/strategy.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
         <div class="card__content">
           <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
@@ -73,8 +86,8 @@ reading_time: 4 min read
         </div>
       </div>
 
-      <!-- Card 2 — Data Engineering -->
-      <div class="card reveal-stagger" data-stagger="1">
+      <!-- Card 3 — Data Engineering -->
+      <div class="card reveal-stagger" data-stagger="2">
         <div class="card__graphic"><img src="{{ '/assets/images/graphics/engineering.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
         <div class="card__content">
           <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
@@ -86,8 +99,8 @@ reading_time: 4 min read
         </div>
       </div>
 
-      <!-- Card 3 — Analytics & BI -->
-      <div class="card reveal-stagger" data-stagger="2">
+      <!-- Card 4 — Analytics & BI -->
+      <div class="card reveal-stagger" data-stagger="3">
         <div class="card__graphic"><img src="{{ '/assets/images/graphics/analytics.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
         <div class="card__content">
           <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
@@ -96,19 +109,6 @@ reading_time: 4 min read
           </div>
           <p class="card__body">We turn your data into clarity with dashboards, reports, and self-service platforms that give every stakeholder the insights they need to act.</p>
           <a href="{{ '/analytics-bi/' | relative_url }}" class="card__link">Learn more <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- Card 4 — AI & Machine Learning (featured) -->
-      <div class="card reveal-stagger" data-stagger="3">
-        <div class="card__graphic"><img src="{{ '/assets/images/graphics/ai.svg' | relative_url }}" alt="" width="400" height="130" loading="lazy"></div>
-        <div class="card__content">
-          <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-            <i data-lucide="brain-circuit" style="width:28px;height:28px;color:var(--color-primary);"></i>
-            <h3 class="card__heading" style="margin-bottom:0;">AI Capabilities</h3>
-          </div>
-          <p class="card__body">We move AI from experiment to production, building models that solve real business problems, with the data foundations and MLOps discipline to sustain them.</p>
-          <a href="{{ '/ai-capabilities/' | relative_url }}" class="card__link">Learn more <span>&rarr;</span></a>
         </div>
       </div>
 

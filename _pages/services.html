@@ -9,10 +9,41 @@ reading_time: 4 min read
 ---
 
 <!-- ═══════════════════════════════════════════════════════
-     SERVICES OVERVIEW — 5 card-style previews with links
+     AI CAPABILITIES — featured first
      ═══════════════════════════════════════════════════════ -->
-<section class="section" style="padding-top: var(--space-12);">
+<section class="section" style="background: var(--color-surface);">
   <div class="container">
+    <div class="service-preview reveal-stagger" data-stagger="0">
+      <div class="service-preview__content">
+        <h2 class="service-preview__title">AI Capabilities</h2>
+        <p class="service-preview__desc">From proof-of-concept to production, Extrodata delivers AI solutions that are accurate, explainable, and aligned to your business goals.</p>
+        <ul class="service-preview__highlights">
+          <li><a href="{{ '/ai-capabilities/#generative-ai' | relative_url }}">Generative AI &amp; LLM Integration</a></li>
+          <li><a href="{{ '/ai-capabilities/#agentic-ai' | relative_url }}">Agentic AI &amp; Automation</a></li>
+          <li><a href="{{ '/ai-capabilities/data-agents/' | relative_url }}">Data Agents</a></li>
+          <li><a href="{{ '/ai-capabilities/#predictive-analytics' | relative_url }}">Predictive Analytics &amp; ML</a></li>
+          <li><a href="{{ '/ai-capabilities/#mlops' | relative_url }}">MLOps &amp; Model Lifecycle</a></li>
+          <li><a href="{{ '/ai-capabilities/#responsible-ai' | relative_url }}">Responsible AI</a></li>
+          <li><a href="{{ '/ai-capabilities/#ai-strategy' | relative_url }}">AI Strategy &amp; Governance</a></li>
+        </ul>
+        <a href="{{ '/ai-capabilities/' | relative_url }}" class="btn btn--primary">Explore AI Capabilities <i data-lucide="arrow-right" style="width:16px;height:16px;"></i></a>
+      </div>
+      <div class="service-preview__media">
+        <img src="{{ '/assets/images/graphics/ai.svg' | relative_url }}" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DATA SERVICES — the foundations AI depends on
+     ═══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="service-foundations reveal-up">
+      <h2>AI only works when your data is ready for it.</h2>
+      <p>We take a foundations-first approach, ensuring your data platform can support ML workloads before we write a single model.</p>
+    </div>
 
     <!-- Service 1: Data Strategy -->
     <div class="service-preview reveal-stagger" data-stagger="0">
@@ -94,15 +125,6 @@ reading_time: 4 min read
       </div>
     </div>
 
-  </div>
-</section>
-
-<section class="section--sm">
-  <div class="container">
-    <div class="ai-pointer">
-      <div><h2>Looking for AI?</h2><p>Generative AI, data agents and machine learning have their own section.</p></div>
-      <a href="{{ '/ai-capabilities/' | relative_url }}" class="btn btn--outline">See AI Capabilities</a>
-    </div>
   </div>
 </section>
 
