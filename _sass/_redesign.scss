@@ -156,3 +156,12 @@
 .post-card__header .post-card__meta { margin-bottom: 0; }
 @media (max-width: 1024px) { .posts-grid .post-card { flex-basis: calc((100% - var(--space-6)) / 2); } }
 @media (max-width: 640px) { .posts-grid .post-card { flex-basis: 100%; } }
+
+/* ── Phone menu: always scrolls to the end ── */
+// 100vh runs under the iOS Safari address bar, which hid the theme switch
+.mobile-nav-overlay {
+  height: 100dvh;
+  padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+body.nav-open .cookie-consent { visibility: hidden; } // it covered the end of the menu
