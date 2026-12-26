@@ -133,3 +133,26 @@
 .categories-grid .category-card { flex: 0 0 calc((100% - 2 * var(--space-6)) / 3); }
 @media (max-width: 1024px) { .categories-grid .category-card { flex-basis: calc((100% - var(--space-6)) / 2); } }
 @media (max-width: 640px) { .categories-grid .category-card { flex-basis: 100%; } }
+
+/* ── Less empty space ── */
+.section { padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.section + .section--sm { padding-top: 0; } // same background, so one gap is enough
+.section + .section--sm:has(.insights-categories) { padding-top: var(--space-6); }
+.card p:last-child { margin-bottom: 0; }
+
+// Articles and legal pages: a wider reading column, lined up with the headline
+.post-article__content, .post-hero-image__content, .page-body.container:has(> .prose--narrow) { max-width: 820px; }
+.post-hero-image__content { padding-left: var(--space-4); padding-right: var(--space-4); }
+.post-article--hero .post-article__content { padding-top: 0; }
+.post-article__content p, .prose--narrow p { max-width: none; }
+.prose--narrow { max-width: none; }
+
+.faq-list { max-width: none; }
+
+// Article cards: three across, with an incomplete last row centred
+.posts-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.posts-grid .post-card { flex: 0 0 calc((100% - 2 * var(--space-6)) / 3); }
+.post-card__header { flex-wrap: wrap; row-gap: var(--space-2); }
+.post-card__header .post-card__meta { margin-bottom: 0; }
+@media (max-width: 1024px) { .posts-grid .post-card { flex-basis: calc((100% - var(--space-6)) / 2); } }
+@media (max-width: 640px) { .posts-grid .post-card { flex-basis: 100%; } }
