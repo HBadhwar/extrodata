@@ -27,96 +27,138 @@ reading_time: 8 min read
 <section class="section band-aqua">
   <div class="container">
     <h2 class="reveal-up" style="margin-bottom: var(--space-8);">What We Deliver</h2>
-    <div class="capability-detail-grid">
+    <div class="capability-rows">
 
-      <div class="capability-detail-card reveal" id="generative-ai">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="brain-circuit" style="width:28px;height:28px;"></i>
+      <div class="service-preview capability-row reveal" id="generative-ai">
+        <div class="service-preview__content">
+          <h3 class="capability-row__name"><i data-lucide="sparkles"></i>Generative AI &amp; LLM Integration</h3>
+          <p class="capability-row__question">How can our people get answers from our own documents?</p>
+          <p class="service-preview__desc">We connect language models to your business data, so answers come with their sources. Testing and safety checks are in place before anyone relies on them.</p>
+          <ul class="tag-row"><li>RAG</li><li>Copilots</li><li>Document intelligence</li></ul>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>RAG (Retrieval-Augmented Generation) architectures for accurate, sourced responses</li>
+              <li>Custom LLM fine-tuning on your proprietary data</li>
+              <li>Enterprise chatbots and copilots integrated into existing workflows</li>
+              <li>Document intelligence: automated summarisation, extraction, and classification</li>
+              <li>Multi-modal AI: text, image, and structured data processing</li>
+              <li>Prompt engineering and evaluation frameworks</li>
+              <li>Hallucination detection and safety guardrails</li>
+            </ul>
+          </details>
         </div>
-        <h3 class="capability-detail-card__title">Generative AI &amp; LLM Integration</h3>
-        <p class="capability-detail-card__desc">We help you harness LLMs and generative models responsibly, connecting them to your enterprise data with retrieval-augmented generation (RAG), fine-tuning, and robust evaluation frameworks.</p>
-        <ul class="capability-detail-card__list">
-          <li>RAG (Retrieval-Augmented Generation) architectures for accurate, sourced responses</li>
-          <li>Custom LLM fine-tuning on your proprietary data</li>
-          <li>Enterprise chatbots and copilots integrated into existing workflows</li>
-          <li>Document intelligence: automated summarisation, extraction, and classification</li>
-          <li>Multi-modal AI: text, image, and structured data processing</li>
-          <li>Prompt engineering and evaluation frameworks</li>
-          <li>Hallucination detection and safety guardrails</li>
-        </ul>
+        <div class="service-preview__media">
+          <img src="{{ '/assets/images/art/light-genai-lg.webp' | relative_url }}" alt="" width="1200" height="675" loading="lazy">
+        </div>
       </div>
 
-      <div class="capability-detail-card reveal" id="agentic-ai">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="workflow" style="width:28px;height:28px;"></i>
+      <div class="service-preview capability-row reveal" id="agentic-ai">
+        <div class="service-preview__content">
+          <h3 class="capability-row__name"><i data-lucide="workflow"></i>Agentic AI &amp; Automation</h3>
+          <p class="capability-row__question">Which everyday work could AI take on safely?</p>
+          <p class="service-preview__desc">We build agents that plan and carry out tasks with several steps, then check the result. Your people stay in control of the decisions that matter.</p>
+          <ul class="tag-row"><li>Agent workflows</li><li>Process automation</li><li>Human approval</li></ul>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Intelligent process automation combining AI with RPA</li>
+              <li>Agent orchestration frameworks for complex business processes</li>
+              <li>Human-in-the-loop design patterns for critical decision points</li>
+              <li>Monitoring, evaluation, and continuous improvement of agent performance</li>
+            </ul>
+          </details>
+          <a href="{{ '/ai-capabilities/data-agents/' | relative_url }}" class="card__link">Explore data agents <span>&rarr;</span></a>
         </div>
-        <h3 class="capability-detail-card__title">Agentic AI &amp; Automation</h3>
-        <p class="capability-detail-card__desc">Autonomous agents that plan, execute, and validate multi-step workflows, with people in control of critical decisions.</p>
-        <ul class="capability-detail-card__list">
-          <li>Intelligent process automation combining AI with RPA</li>
-          <li>Agent orchestration frameworks for complex business processes</li>
-          <li>Human-in-the-loop design patterns for critical decision points</li>
-          <li>Monitoring, evaluation, and continuous improvement of agent performance</li>
-        </ul>
-        <a href="{{ '/ai-capabilities/data-agents/' | relative_url }}" class="card__link">Explore data agents <span>&rarr;</span></a>
+        <div class="service-preview__media">
+          <img src="{{ '/assets/images/art/light-agentic-lg.webp' | relative_url }}" alt="" width="1200" height="675" loading="lazy">
+        </div>
       </div>
 
-      <div class="capability-detail-card reveal" id="predictive-analytics">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="trending-up" style="width:28px;height:28px;"></i>
+      <div class="service-preview capability-row reveal" id="predictive-analytics">
+        <div class="service-preview__content">
+          <h3 class="capability-row__name"><i data-lucide="trending-up"></i>Predictive Analytics &amp; ML</h3>
+          <p class="capability-row__question">What is likely to happen next?</p>
+          <p class="service-preview__desc">We build models that forecast demand, spot customers who may leave, and flag fraud or equipment faults early. You get time to act before a problem grows.</p>
+          <ul class="tag-row"><li>Forecasting</li><li>Churn and risk</li><li>Anomaly detection</li></ul>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Demand forecasting, churn prediction, and risk scoring models</li>
+              <li>Time-series analysis for operational and financial planning</li>
+              <li>Anomaly detection for fraud, quality, and security monitoring</li>
+              <li>Recommendation engines for personalisation</li>
+              <li>Feature engineering pipelines and feature stores</li>
+            </ul>
+          </details>
         </div>
-        <h3 class="capability-detail-card__title">Predictive Analytics &amp; ML</h3>
-        <p class="capability-detail-card__desc">We build models that forecast what's next, from customer churn and demand planning to equipment failure and fraud detection, so you can act before problems arise.</p>
-        <ul class="capability-detail-card__list">
-          <li>Demand forecasting, churn prediction, and risk scoring models</li>
-          <li>Time-series analysis for operational and financial planning</li>
-          <li>Anomaly detection for fraud, quality, and security monitoring</li>
-          <li>Recommendation engines for personalisation</li>
-          <li>Feature engineering pipelines and feature stores</li>
-        </ul>
+        <div class="service-preview__media">
+          <img src="{{ '/assets/images/art/light-predict-lg.webp' | relative_url }}" alt="" width="1200" height="675" loading="lazy">
+        </div>
       </div>
 
-      <div class="capability-detail-card reveal" id="mlops">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="settings-2" style="width:28px;height:28px;"></i>
+      <div class="service-preview capability-row reveal" id="mlops">
+        <div class="service-preview__content">
+          <h3 class="capability-row__name"><i data-lucide="activity"></i>MLOps &amp; Model Lifecycle</h3>
+          <p class="capability-row__question">Will it still work a year from now?</p>
+          <p class="service-preview__desc">Models lose accuracy as the world around them changes. We set up the monitoring, testing and retraining that keep them accurate after launch.</p>
+          <ul class="tag-row"><li>Monitoring</li><li>Drift detection</li><li>Retraining</li></ul>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Model training pipelines with experiment tracking</li>
+              <li>Automated deployment and A/B testing frameworks</li>
+              <li>Drift detection and automated retraining triggers</li>
+              <li>Model registry and version management</li>
+            </ul>
+          </details>
         </div>
-        <h3 class="capability-detail-card__title">MLOps &amp; Model Lifecycle</h3>
-        <p class="capability-detail-card__desc">Models degrade in production without proper care. We build the CI/CD pipelines, monitoring, and retraining workflows that keep your models accurate, performant, and compliant over time.</p>
-        <ul class="capability-detail-card__list">
-          <li>Model training pipelines with experiment tracking</li>
-          <li>Automated deployment and A/B testing frameworks</li>
-          <li>Drift detection and automated retraining triggers</li>
-          <li>Model registry and version management</li>
-        </ul>
+        <div class="service-preview__media">
+          <img src="{{ '/assets/images/art/light-mlops-lg.webp' | relative_url }}" alt="" width="1200" height="675" loading="lazy">
+        </div>
       </div>
 
-      <div class="capability-detail-card reveal" id="responsible-ai">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="shield-check" style="width:28px;height:28px;"></i>
+      <div class="service-preview capability-row reveal" id="responsible-ai">
+        <div class="service-preview__content">
+          <h3 class="capability-row__name"><i data-lucide="shield-check"></i>Responsible AI</h3>
+          <p class="capability-row__question">Can we explain the decisions our AI makes?</p>
+          <p class="service-preview__desc">We check models for bias and show how they reach a result. We also map them to the rules that apply to you, including the EU AI Act.</p>
+          <ul class="tag-row"><li>Fairness</li><li>Explainability</li><li>EU AI Act</li></ul>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Bias detection and fairness auditing</li>
+              <li>Model explainability with SHAP, LIME, and counterfactuals</li>
+              <li>Regulatory compliance mapping (EU AI Act, NIST framework)</li>
+              <li>Human-in-the-loop review workflows</li>
+            </ul>
+          </details>
         </div>
-        <h3 class="capability-detail-card__title">Responsible AI</h3>
-        <p class="capability-detail-card__desc">AI systems must be fair, transparent, and accountable. We embed responsible AI practices into every project, from bias auditing to explainability tools, so your models earn trust.</p>
-        <ul class="capability-detail-card__list">
-          <li>Bias detection and fairness auditing</li>
-          <li>Model explainability with SHAP, LIME, and counterfactuals</li>
-          <li>Regulatory compliance mapping (EU AI Act, NIST framework)</li>
-          <li>Human-in-the-loop review workflows</li>
-        </ul>
+        <div class="service-preview__media">
+          <img src="{{ '/assets/images/art/light-responsible-lg.webp' | relative_url }}" alt="" width="1200" height="675" loading="lazy">
+        </div>
       </div>
 
-      <div class="capability-detail-card reveal" id="ai-strategy">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="compass" style="width:28px;height:28px;"></i>
+      <div class="service-preview capability-row reveal" id="ai-strategy">
+        <div class="service-preview__content">
+          <h3 class="capability-row__name"><i data-lucide="compass"></i>AI Strategy &amp; Governance</h3>
+          <p class="capability-row__question">Where should we start with AI?</p>
+          <p class="service-preview__desc">We help you find where AI will add the most value and agree a practical order of work. Policies and training go in alongside, so people can adopt it with confidence.</p>
+          <ul class="tag-row"><li>Readiness</li><li>Roadmap</li><li>Governance</li></ul>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>AI maturity assessments and prioritised roadmaps</li>
+              <li>Responsible AI frameworks aligned to EU AI Act and industry regulations</li>
+              <li>Data governance foundations for AI-ready organisations</li>
+              <li>AI ethics review boards and policy development</li>
+              <li>Change management and upskilling programmes for AI adoption</li>
+            </ul>
+          </details>
         </div>
-        <h3 class="capability-detail-card__title">AI Strategy &amp; Governance</h3>
-        <p class="capability-detail-card__desc">We help you decide where AI will add the most value, and put the governance in place to adopt it responsibly.</p>
-        <ul class="capability-detail-card__list">
-          <li>AI maturity assessments and prioritised roadmaps</li>
-          <li>Responsible AI frameworks aligned to EU AI Act and industry regulations</li>
-          <li>Data governance foundations for AI-ready organisations</li>
-          <li>AI ethics review boards and policy development</li>
-          <li>Change management and upskilling programmes for AI adoption</li>
-        </ul>
+        <div class="service-preview__media">
+          <img src="{{ '/assets/images/art/light-aistrategy-lg.webp' | relative_url }}" alt="" width="1200" height="675" loading="lazy">
+        </div>
       </div>
 
     </div>
@@ -130,12 +172,28 @@ reading_time: 8 min read
   <div class="container">
     <h2 class="reveal-up" style="margin-bottom:var(--space-4);">Data Agents</h2>
     <p class="reveal-up agent-section-intro">Assistants that work with your business data and show how they reached an answer. We tailor each one to your systems, definitions and teams.</p>
-    <dl class="agent-questions reveal-up">
-      <div><dt>Ask</dt><dd><a href="{{ '/ai-capabilities/data-agents/#talk-to-your-data' | relative_url }}">Get answers from your data in plain English</a></dd></div>
-      <div><dt>Report</dt><dd><a href="{{ '/ai-capabilities/data-agents/#automated-reporting' | relative_url }}">Turn a brief and live data into a finished report</a></dd></div>
-      <div><dt>Investigate</dt><dd><a href="{{ '/ai-capabilities/data-agents/#investigation' | relative_url }}">Find out why performance changed, with the evidence</a></dd></div>
-      <div><dt>Prepare</dt><dd><a href="{{ '/ai-capabilities/data-agents/#data-health' | relative_url }}">See whether your data is ready for AI</a></dd></div>
-    </dl>
+    <div class="picture-cards reveal-up">
+      <a class="card" href="{{ '/ai-capabilities/data-agents/#talk-to-your-data' | relative_url }}">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-ask.webp' | relative_url }}" alt="" width="800" height="450" loading="lazy"></div>
+        <h3 class="card__heading">Ask</h3>
+        <p class="card__body">Get answers from your data in plain English</p>
+      </a>
+      <a class="card" href="{{ '/ai-capabilities/data-agents/#automated-reporting' | relative_url }}">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-report.webp' | relative_url }}" alt="" width="800" height="450" loading="lazy"></div>
+        <h3 class="card__heading">Report</h3>
+        <p class="card__body">Turn a brief and live data into a finished report</p>
+      </a>
+      <a class="card" href="{{ '/ai-capabilities/data-agents/#investigation' | relative_url }}">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-investigate.webp' | relative_url }}" alt="" width="800" height="450" loading="lazy"></div>
+        <h3 class="card__heading">Investigate</h3>
+        <p class="card__body">Find out why performance changed, with the evidence</p>
+      </a>
+      <a class="card" href="{{ '/ai-capabilities/data-agents/#data-health' | relative_url }}">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-prepare.webp' | relative_url }}" alt="" width="800" height="450" loading="lazy"></div>
+        <h3 class="card__heading">Prepare</h3>
+        <p class="card__body">See whether your data is ready for AI</p>
+      </a>
+    </div>
     <div class="reveal-up" style="text-align:center;margin-top:var(--space-8);">
       <a href="{{ '/ai-capabilities/data-agents/' | relative_url }}" class="btn btn--primary">Explore Data Agents</a>
     </div>
