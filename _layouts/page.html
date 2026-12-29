@@ -3,7 +3,7 @@ layout: default
 ---
 
 {% if page.hero_title %}
-<div class="page-hero on-dark">
+<div class="page-hero on-dark"{% if page.hero_art %} style="--hero-art:url('/assets/images/art/wide-{{ page.hero_art }}.webp')"{% endif %}>
   <div class="container">
     <h1 class="page-hero__title">{{ page.hero_title }}</h1>
     {% if page.hero_subtitle %}

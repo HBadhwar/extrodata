@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Cloud Platforms"
 excerpt: Understanding the architecture that unifies data warehousing, lakes, and analytics into a single platform.
 reading_time: 5 min read
-featured_image: "/assets/images/graphics/cloud.svg"
+featured_image: "/assets/images/art/light-cloud-lg.webp"
 ---
 
 The term "Data Cloud" has become central to modern data architecture. It represents a shift away from fragmented systems toward a unified platform that handles structured and unstructured data at scale.

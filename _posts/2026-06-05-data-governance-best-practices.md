@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Data Strategy"
 description: "A practical guide to building data governance frameworks that work in practice, covering data quality, lineage and compliance."
 reading_time: 7 min read
-featured_image: "/assets/images/graphics/strategy.svg"
+featured_image: "/assets/images/art/light-strategy-lg.webp"
 ---
 
 ## Why Data Governance Matters More Than Ever

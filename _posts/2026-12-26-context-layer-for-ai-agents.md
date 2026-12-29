@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Context & Semantics"
 description: "What a context layer is, what belongs in it, and how to build one so that every AI agent works from the same business definitions, rules and permissions."
 reading_time: 4 min read
-featured_image: "/assets/images/graphics/network.svg"
+featured_image: "/assets/images/art/light-agents-lg.webp"
 related_service: "/ai-capabilities/data-agents/"
 ---
 

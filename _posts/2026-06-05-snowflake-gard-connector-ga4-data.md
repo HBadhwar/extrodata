@@ -4,7 +4,7 @@ title: "Snowflake + GA4 Raw Data: Setting Up the GARD Connector End-to-End"
 author: "Extrodata Team"
 category: "Data Engineering"
 related_service: "/cloud-data-platforms/"
-featured_image: "/assets/images/ga4-snowflake-hero.svg"
+featured_image: "/assets/images/art/light-ga4-lg.webp"
 description: "A complete guide to connecting Google Analytics 4 raw event data to Snowflake using the GARD connector, from setup to downstream analytics."
 reading_time: true
 ---

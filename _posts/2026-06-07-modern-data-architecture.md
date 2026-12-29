@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Architecture"
 description: "How leading organisations are evolving their data architecture from traditional warehouses to cloud-native platforms."
 reading_time: 8 min read
-featured_image: "/assets/images/graphics/cloud.svg"
+featured_image: "/assets/images/art/light-columns-lg.webp"
 ---
 
 ## The Evolution of Data Architecture

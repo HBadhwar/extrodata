@@ -4,7 +4,7 @@ layout: default
 
 {% if page.featured_image %}
 <article class="post-article--hero">
-  <div class="post-hero-image reveal">
+  <div class="post-hero-image reveal{% if page.featured_image contains "/art/" %} has-light{% endif %}">
     <img src="{{ page.featured_image | relative_url }}" alt="{{ page.title }}" loading="eager">
     <div class="post-hero-image__overlay"></div>
     <div class="post-hero-image__content container">

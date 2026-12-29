@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Context & Semantics"
 description: "A plain guide to the difference between an ontology and a semantic layer, when AI agents need both, and how to avoid building more than you need."
 reading_time: 4 min read
-featured_image: "/assets/images/graphics/globe.svg"
+featured_image: "/assets/images/art/light-crystal-lg.webp"
 related_service: "/ai-capabilities/data-agents/"
 ---
 

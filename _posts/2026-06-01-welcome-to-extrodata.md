@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Company"
 excerpt: "Senior-only AI and data consulting that produces measurable outcomes, not slide decks."
 reading_time: 4
-featured_image: "/assets/images/graphics/globe.svg"
+featured_image: "/assets/images/art/light-ai-lg.webp"
 ---
 
 ## Why Extrodata Exists

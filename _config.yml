@@ -35,9 +35,9 @@ defaults:
       # Social share image, output by jekyll-seo-tag (1200x630 recommended).
       # Keep width/height in step with the actual file.
       image:
-        path: "/assets/images/og-share.jpg"
-        width: 1920
-        height: 300
+        path: "/assets/images/share.jpg"
+        width: 1200
+        height: 630
   - scope:
       path: "_pages"
       type: "pages"

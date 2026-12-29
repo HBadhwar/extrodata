@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Architecture"
 description: "A pragmatic look at implementing an account-per-domain Data Mesh architecture for global enterprises, moving past the hype into production reality."
 reading_time: 12 min read
-featured_image: "/assets/images/graphics/network.svg"
+featured_image: "/assets/images/art/light-domes-lg.webp"
 ---
 
 The concept of a Data Mesh is heavily marketed, but highly misunderstood. For the past few years, enterprise data teams have been sold on the promise of decentralized, domain-oriented data ownership. In theory, it eliminates the bottleneck of a centralized data engineering team. In practice, without strict architectural boundaries, a Data Mesh quickly devolves into a fragmented data swamp.

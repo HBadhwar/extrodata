@@ -6,7 +6,7 @@ author: "Extrodata Team"
 category: "Data Engineering"
 description: "A pragmatic architectural guide to comparing streaming patterns: Apache Kafka, Azure Event Hubs, and Snowflake Snowpipe."
 reading_time: 5 min read
-featured_image: "/assets/images/graphics/engineering.svg"
+featured_image: "/assets/images/art/light-engineering-lg.webp"
 ---
 
 When enterprise stakeholders ask for "real-time data," they rarely mean sub-second latency. Usually, what they actually need is data that is fresh enough to make an operational decision. A 5-to-15 minute delay is often perfectly acceptable.
