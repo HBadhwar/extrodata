@@ -7,22 +7,22 @@
   color-scheme: dark;
 
   /* ── Surfaces ─────────────────────────────────────────── */
-  --color-bg:            #050811;
-  --color-surface:       #0d1326;
-  --color-surface-2:     #141c38;
+  --color-bg:            #020712;
+  --color-surface:       #000e2e;
+  --color-surface-2:     #001349;
   --color-divider:       rgba(255, 255, 255, 0.06);
   --color-border:        rgba(255, 255, 255, 0.08);
 
   /* ── Text ─────────────────────────────────────────────── */
-  --color-text:          #e4e7ed;
-  --color-text-muted:    #a3adbd;
-  --color-text-faint:    #7f8a9e;
+  --color-text:          #e2e6ed;
+  --color-text-muted:    #9aaac2;
+  --color-text-faint:    #7287a6;
 
   /* ── Brand / Accent ───────────────────────────────────── */
-  --color-primary:         #00E8F2;
-  --color-primary-hover:   #33efff;
-  --color-primary-highlight: rgba(0, 232, 242, 0.08);
-  --color-btn-on-primary:  #050811;
+  --color-primary:         #5cdcff;
+  --color-primary-hover:   #65e4ff;
+  --color-primary-highlight: rgba(92, 220, 255, 0.08);
+  --color-btn-on-primary:  #020712;
 
   /* ── Shadows (subtle glow for dark mode) ──────────────── */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -82,20 +82,20 @@
 
   /* ── Surfaces ─────────────────────────────────────────── */
   --color-bg:            #ffffff;
-  --color-surface:       #f4f6f9;
-  --color-surface-2:     #e8ecf1;
+  --color-surface:       #f3f5f9;
+  --color-surface-2:     #e7ebf1;
   --color-divider:       rgba(0, 0, 0, 0.06);
   --color-border:        rgba(0, 0, 0, 0.1);
 
   /* ── Text ─────────────────────────────────────────────── */
-  --color-text:          #14202b;
-  --color-text-muted:    #4a5568;
-  --color-text-faint:    #8896a8;
+  --color-text:          #0f1c2f;
+  --color-text-muted:    #3d5270;
+  --color-text-faint:    #7e92b0;
 
   /* ── Brand / Accent ───────────────────────────────────── */
-  --color-primary:         #0b5c7a;
-  --color-primary-hover:   #084559;
-  --color-primary-highlight: rgba(11, 92, 122, 0.07);
+  --color-primary:         #0a57b5;
+  --color-primary-hover:   #003378;
+  --color-primary-highlight: rgba(0, 68, 162, 0.07);
   --color-btn-on-primary:  #ffffff;
 
   /* ── Shadows ──────────────────────────────────────────── */

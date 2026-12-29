@@ -12,7 +12,20 @@ reading_time: 4 min read
 <!-- HERO: headline over the globe video -->
 <section class="home-hero">
   <div class="home-hero__media" aria-hidden="true">
-    <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="{{ '/assets/images/art/hero-poster.jpg' | relative_url }}"><source src="{{ '/assets/images/hero-sm.mp4' | relative_url }}" type="video/mp4" media="(max-width: 768px)"><source src="{{ '/assets/images/hero.mp4' | relative_url }}" type="video/mp4"></video>
+    <video id="hero-video" muted loop playsinline preload="auto" data-base="{{ '/assets/images/' | relative_url }}"></video>
+    <script>/* day or night video, large or small, to suit the theme and the screen */
+      (function (v) {
+        var set = function () {
+          var night = document.documentElement.getAttribute('data-theme') === 'dark', b = v.dataset.base;
+          var name = b + (night ? 'hero-night' : 'hero') + (matchMedia('(max-width: 768px)').matches ? '-sm' : '') + '.mp4';
+          if (v.getAttribute('src') === name) return;
+          var again = v.getAttribute('src') && !v.paused, at = v.currentTime;
+          v.poster = b + 'art/' + (night ? 'hero-night-poster' : 'hero-poster') + '.jpg'; v.src = name;
+          if (at) v.addEventListener('loadedmetadata', function () { v.currentTime = at; }, { once: true });
+          if (again) v.play().catch(function () {});
+        };
+        set(); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+      })(document.getElementById('hero-video'));</script>
   </div>
   <button type="button" class="home-hero__toggle" id="hero-video-toggle">Pause video</button>
   <div class="container home-hero__content">
@@ -97,6 +110,7 @@ reading_time: 4 min read
         <h2>What We Do</h2>
         <p>We plan, build and run the data and AI systems that businesses rely on.</p>
         <a href="{{ '/services/' | relative_url }}" class="card__link">View all services <span>&rarr;</span></a>
+        <div class="services-intro__pic"><img src="{{ '/assets/images/art/light-columns-lg.webp' | relative_url }}" alt="" width="800" height="450" loading="lazy"></div>
       </div>
 
       <!-- Card 1 — AI & Machine Learning (featured) -->
@@ -221,7 +235,7 @@ reading_time: 4 min read
 <!-- ═══════════════════════════════════════════════════════
      5. WHY EXTRODATA — Split layout with team image
      ═══════════════════════════════════════════════════════ -->
-<section class="section why-section" style="background:var(--color-surface);">
+<section class="section why-section on-dark">
   <div class="container">
     <h2 class="reveal-up" style="margin-bottom:var(--space-10);">Why Extrodata</h2>
     <div class="why-plain">

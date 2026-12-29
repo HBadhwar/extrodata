@@ -481,7 +481,7 @@
 pre.highlight,
 figure.highlight {
   position: relative;
-  background: #0d1117;
+  background: #0b1017;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   overflow: visible;
@@ -524,7 +524,7 @@ figure.highlight pre {
     height: 10px;
     top: 10px;
     left: 12px;
-    box-shadow: 16px 0 0 #ffbd2e, 32px 0 0 #27c93f;
+    box-shadow: 16px 0 0 #6ff4d5, 32px 0 0 #0087ff;
   }
 
   /* Keep copy button visible on mobile */
@@ -544,8 +544,8 @@ figure.highlight pre::before {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ff5f56;
-  box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
+  background: #00caa8;
+  box-shadow: 20px 0 0 #6ff4d5, 40px 0 0 #0087ff;
   pointer-events: none;
 }
 
@@ -578,7 +578,7 @@ figure.highlight code {
   font-family: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #e6edf3;
+  color: #e5ebf4;
   background: transparent;
   border: none;
   padding: 0;
@@ -629,7 +629,7 @@ figure.highlight:hover .code-copy-btn {
 }
 
 .code-copy-btn.copied {
-  color: #22c55e;
+  color: #0084ff;
 }
 
 /* Light mode override — soften the terminal look */
@@ -637,13 +637,13 @@ figure.highlight:hover .code-copy-btn {
   .highlighter-rouge,
   pre.highlight,
   figure.highlight {
-    background: #f6f8fa;
+    background: #f6f7fa;
     border-color: rgba(0, 0, 0, 0.12);
   }
 
   pre.highlight code,
   figure.highlight code {
-    color: #24292f;
+    color: #22282f;
   }
 
   pre.highlight::-webkit-scrollbar-thumb,
@@ -754,7 +754,7 @@ figure.highlight:hover .code-copy-btn {
 [data-theme="light"] {
   .post-article__content table {
     border-color: rgba(0, 0, 0, 0.12);
-    background: #fff;
+    background: #ffffff;
   }
 
   .post-article__content thead {
