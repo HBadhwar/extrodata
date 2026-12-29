@@ -38,64 +38,76 @@ reading_time: 5 min read
 <section class="section band-aqua">
   <div class="container">
     <h2 class="reveal-up" style="text-align: center; margin-bottom: var(--space-8);">What We Deliver</h2>
-    <div class="capability-detail-grid">
+    <div class="service-cards">
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="0">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="cloud" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="0">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-warehouse.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="cloud"></i>Cloud Data Warehouse Design</h3>
+          <p class="service-card__desc">We architect cloud warehouses that deliver blazing query performance at optimal cost. From schema design to resource allocation, every decision is tuned for your specific workload patterns.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Snowflake, BigQuery, Redshift, and Synapse architecture</li>
+              <li>Warehouse sizing, clustering, and partitioning strategy</li>
+              <li>Query performance tuning and cost optimisation</li>
+              <li>Cross-database replication and federation patterns</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Cloud Data Warehouse Design</h4>
-        <p class="capability-detail-card__desc">We architect cloud warehouses that deliver blazing query performance at optimal cost. From schema design to resource allocation, every decision is tuned for your specific workload patterns.</p>
-        <ul class="capability-detail-card__list">
-          <li>Snowflake, BigQuery, Redshift, and Synapse architecture</li>
-          <li>Warehouse sizing, clustering, and partitioning strategy</li>
-          <li>Query performance tuning and cost optimisation</li>
-          <li>Cross-database replication and federation patterns</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="1">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="layers-3" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="1">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-lakehouse.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="layers-3"></i>Lakehouse Architecture</h3>
+          <p class="service-card__desc">The lakehouse pattern unifies the best of data lakes and warehouses, giving you the flexibility to store any data format with the performance and ACID guarantees your analysts need.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Delta Lake, Apache Iceberg, and Hudi implementations</li>
+              <li>Unified batch and streaming architectures</li>
+              <li>Data mesh patterns for decentralised ownership</li>
+              <li>Open table format migration from proprietary systems</li>
+              <li>Migration from legacy Hadoop, Hive, and Cassandra to a modern lakehouse</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Lakehouse Architecture</h4>
-        <p class="capability-detail-card__desc">The lakehouse pattern unifies the best of data lakes and warehouses, giving you the flexibility to store any data format with the performance and ACID guarantees your analysts need.</p>
-        <ul class="capability-detail-card__list">
-          <li>Delta Lake, Apache Iceberg, and Hudi implementations</li>
-          <li>Unified batch and streaming architectures</li>
-          <li>Data mesh patterns for decentralised ownership</li>
-          <li>Open table format migration from proprietary systems</li>
-          <li>Migration from legacy Hadoop, Hive, and Cassandra to a modern lakehouse</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="2">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="cloud-cog" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="0">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-multicloud.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="cloud-cog"></i>Multi-Cloud Strategy</h3>
+          <p class="service-card__desc">Vendor lock-in is a real risk. We design multi-cloud architectures that give you the freedom to choose the best tool for each job, while maintaining data portability and consistent governance.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Multi-cloud data platform architecture design</li>
+              <li>Cross-cloud data replication and synchronisation</li>
+              <li>Cost comparison and workload placement optimisation</li>
+              <li>Disaster recovery and business continuity planning</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Multi-Cloud Strategy</h4>
-        <p class="capability-detail-card__desc">Vendor lock-in is a real risk. We design multi-cloud architectures that give you the freedom to choose the best tool for each job, while maintaining data portability and consistent governance.</p>
-        <ul class="capability-detail-card__list">
-          <li>Multi-cloud data platform architecture design</li>
-          <li>Cross-cloud data replication and synchronisation</li>
-          <li>Cost comparison and workload placement optimisation</li>
-          <li>Disaster recovery and business continuity planning</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="3">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="activity" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="1">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-operate.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="activity"></i>Platform Operations &amp; Support</h3>
+          <p class="service-card__desc">A platform is only as good as its operations. We provide ongoing management, monitoring, and optimisation, so your data platform stays performant, secure, and cost-effective.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Platform monitoring and incident response</li>
+              <li>Cost tracking, alerting, and right-sizing recommendations</li>
+              <li>Security patching, access reviews, and compliance audits</li>
+              <li>Capacity planning and performance benchmarking</li>
+              <li>Repeatable, version-controlled environments with Infrastructure as Code (Terraform and Docker)</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Platform Operations &amp; Support</h4>
-        <p class="capability-detail-card__desc">A platform is only as good as its operations. We provide ongoing management, monitoring, and optimisation, so your data platform stays performant, secure, and cost-effective.</p>
-        <ul class="capability-detail-card__list">
-          <li>Platform monitoring and incident response</li>
-          <li>Cost tracking, alerting, and right-sizing recommendations</li>
-          <li>Security patching, access reviews, and compliance audits</li>
-          <li>Capacity planning and performance benchmarking</li>
-          <li>Repeatable, version-controlled environments with Infrastructure as Code (Terraform and Docker)</li>
-        </ul>
       </div>
 
     </div>

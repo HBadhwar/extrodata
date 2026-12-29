@@ -38,91 +38,109 @@ reading_time: 7 min read
 <section class="section band-aqua">
   <div class="container">
     <h2 class="reveal-up" style="text-align: center; margin-bottom: var(--space-8);">What We Deliver</h2>
-    <div class="capability-detail-grid">
+    <div class="service-cards">
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="0">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="workflow" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="0">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-pipeline.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="workflow"></i>ETL/ELT Pipeline Development</h3>
+          <p class="service-card__desc">We build pipelines that are reliable, observable, and easy to extend. From batch nightly loads to real-time streaming ingestion, we choose the right pattern for your data volume and latency requirements.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Batch and real-time data ingestion from any source</li>
+              <li>Orchestration with Airflow, Dagster, dbt Cloud, or cloud-native tools</li>
+              <li>Error handling, retry logic, and dead-letter queue management</li>
+              <li>Pipeline monitoring, alerting, and SLA tracking</li>
+              <li>Infrastructure as Code and CI/CD with Terraform, Docker, and GitHub Actions</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">ETL/ELT Pipeline Development</h4>
-        <p class="capability-detail-card__desc">We build pipelines that are reliable, observable, and easy to extend. From batch nightly loads to real-time streaming ingestion, we choose the right pattern for your data volume and latency requirements.</p>
-        <ul class="capability-detail-card__list">
-          <li>Batch and real-time data ingestion from any source</li>
-          <li>Orchestration with Airflow, Dagster, dbt Cloud, or cloud-native tools</li>
-          <li>Error handling, retry logic, and dead-letter queue management</li>
-          <li>Pipeline monitoring, alerting, and SLA tracking</li>
-          <li>Infrastructure as Code and CI/CD with Terraform, Docker, and GitHub Actions</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="1">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="database" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="1">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-model.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="database"></i>Data Modelling</h3>
+          <p class="service-card__desc">Good data models make everything downstream faster and cheaper. We apply proven modelling patterns (dimensional, data vault, or One Big Table) matched to your query patterns and team skills.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Dimensional modelling for analytics and reporting</li>
+              <li>Data Vault 2.0 for highly regulated environments</li>
+              <li>One Big Table (OBT) patterns for modern cloud warehouses</li>
+              <li>Data dictionary and metadata management</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Data Modelling</h4>
-        <p class="capability-detail-card__desc">Good data models make everything downstream faster and cheaper. We apply proven modelling patterns (dimensional, data vault, or One Big Table) matched to your query patterns and team skills.</p>
-        <ul class="capability-detail-card__list">
-          <li>Dimensional modelling for analytics and reporting</li>
-          <li>Data Vault 2.0 for highly regulated environments</li>
-          <li>One Big Table (OBT) patterns for modern cloud warehouses</li>
-          <li>Data dictionary and metadata management</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="2">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="check-circle-2" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="0">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-quality.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="check-circle-2"></i>Data Quality &amp; Monitoring</h3>
+          <p class="service-card__desc">We embed quality checks at every stage of the pipeline so problems are caught early, not by your end users. Automated testing, profiling, and alerting give your team confidence in every dataset.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Automated data quality tests with Great Expectations or dbt tests</li>
+              <li>Data profiling and anomaly detection</li>
+              <li>Freshness, completeness, and uniqueness monitoring</li>
+              <li>Quality dashboards and stakeholder reporting</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Data Quality &amp; Monitoring</h4>
-        <p class="capability-detail-card__desc">We embed quality checks at every stage of the pipeline so problems are caught early, not by your end users. Automated testing, profiling, and alerting give your team confidence in every dataset.</p>
-        <ul class="capability-detail-card__list">
-          <li>Automated data quality tests with Great Expectations or dbt tests</li>
-          <li>Data profiling and anomaly detection</li>
-          <li>Freshness, completeness, and uniqueness monitoring</li>
-          <li>Quality dashboards and stakeholder reporting</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="3">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="arrow-up-right" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="1">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-migrate.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="arrow-up-right"></i>Migration &amp; Modernisation</h3>
+          <p class="service-card__desc">Moving off legacy systems is high-risk and high-reward. We plan and execute migrations with minimal disruption, validating data at every step and maintaining parallel runs until you're confident in the new platform.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>On-premise to cloud migration with minimal downtime</li>
+              <li>Legacy warehouse replacement (Teradata, Netezza, Greenplum)</li>
+              <li>Schema conversion and data reconciliation</li>
+              <li>Parallel run strategy and cutover planning</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Migration &amp; Modernisation</h4>
-        <p class="capability-detail-card__desc">Moving off legacy systems is high-risk and high-reward. We plan and execute migrations with minimal disruption, validating data at every step and maintaining parallel runs until you're confident in the new platform.</p>
-        <ul class="capability-detail-card__list">
-          <li>On-premise to cloud migration with minimal downtime</li>
-          <li>Legacy warehouse replacement (Teradata, Netezza, Greenplum)</li>
-          <li>Schema conversion and data reconciliation</li>
-          <li>Parallel run strategy and cutover planning</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="4">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="zap" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="0">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-stream.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="zap"></i>Real-Time Event Streaming</h3>
+          <p class="service-card__desc">For use cases where minutes matter, such as clickstream analytics, fraud detection, or live operational monitoring, we build streaming pipelines that deliver sub-second data freshness at scale.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Kafka and Kinesis-based event streaming architectures</li>
+              <li>Stream processing with Spark Structured Streaming or Flink</li>
+              <li>Change Data Capture (CDC) for near-real-time replication</li>
+              <li>Real-time feature stores for ML inference pipelines</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Real-Time Event Streaming</h4>
-        <p class="capability-detail-card__desc">For use cases where minutes matter, such as clickstream analytics, fraud detection, or live operational monitoring, we build streaming pipelines that deliver sub-second data freshness at scale.</p>
-        <ul class="capability-detail-card__list">
-          <li>Kafka and Kinesis-based event streaming architectures</li>
-          <li>Stream processing with Spark Structured Streaming or Flink</li>
-          <li>Change Data Capture (CDC) for near-real-time replication</li>
-          <li>Real-time feature stores for ML inference pipelines</li>
-        </ul>
       </div>
 
-      <div class="capability-detail-card reveal-stagger" data-stagger="5">
-        <div class="capability-detail-card__icon">
-          <i data-lucide="refresh-cw" style="width:28px;height:28px;"></i>
+      <div class="service-card reveal-stagger" data-stagger="1">
+        <div class="industry-pic"><img src="{{ '/assets/images/art/light-svc-ingest.webp' | relative_url }}" alt="" width="1000" height="562" loading="lazy"></div>
+        <div class="service-card__body">
+          <h3 class="service-card__title"><i data-lucide="refresh-cw"></i>Managed ELT Ingestion</h3>
+          <p class="service-card__desc">We connect your SaaS applications, databases, and APIs to your cloud warehouse with managed ingestion, so your team spends time analysing data, not building connectors.</p>
+          <details class="more-detail">
+            <summary>See what's included</summary>
+            <ul class="service-preview__highlights">
+              <li>Fivetran and Airbyte connector deployment and configuration</li>
+              <li>Automated schema migration and change detection</li>
+              <li>Custom API connector development for proprietary sources</li>
+              <li>Ingestion monitoring, cost tracking, and SLA management</li>
+            </ul>
+          </details>
         </div>
-        <h4 class="capability-detail-card__title">Managed ELT Ingestion</h4>
-        <p class="capability-detail-card__desc">We connect your SaaS applications, databases, and APIs to your cloud warehouse with managed ingestion, so your team spends time analysing data, not building connectors.</p>
-        <ul class="capability-detail-card__list">
-          <li>Fivetran and Airbyte connector deployment and configuration</li>
-          <li>Automated schema migration and change detection</li>
-          <li>Custom API connector development for proprietary sources</li>
-          <li>Ingestion monitoring, cost tracking, and SLA management</li>
-        </ul>
       </div>
 
     </div>
