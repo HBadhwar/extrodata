@@ -1,0 +1,37 @@
+{% comment %} Shows an article's short video. Set in the post's front matter:
+video:
+  id: YouTube video id
+  poster: /assets/images/video/<slug>.webp
+  length: 1 min 42 sec
+Nothing loads from YouTube until the visitor presses play. {% endcomment %}
+{% if page.video.id %}
+<aside class="article-video" aria-label="Video version of this article">
+  <a class="article-video__play" href="https://www.youtube.com/watch?v={{ page.video.id }}" target="_blank" rel="noopener noreferrer" data-video="{{ page.video.id }}" data-title="{{ page.title | escape }}" aria-label="Play the video: {{ page.title | escape }}">
+    <img src="{{ page.video.poster | relative_url }}" alt="" width="540" height="960" loading="lazy">
+    <svg viewBox="0 0 56 56" width="32" height="32" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#0a57b5"/><path d="M23 18.5v19l15-9.5z" fill="#fff"/></svg>
+  </a>
+  <div class="article-video__text">
+    <p class="article-video__title">Prefer to watch?</p>
+    <p class="article-video__note">A short video covers the main points{% if page.video.length %} ({{ page.video.length }}){% endif %}. It plays from <a href="https://www.youtube.com/watch?v={{ page.video.id }}" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+  </div>
+</aside>
+<script>
+(function () {
+  var a = document.querySelector('.article-video__play');
+  if (!a) return;
+  a.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    a.parentNode.classList.add('is-playing');
+    a.replaceWith(f);
+    f.focus();
+  });
+})();
+</script>
+{% endif %}
