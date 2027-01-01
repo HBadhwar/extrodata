@@ -7,6 +7,10 @@ category: "AI Agents"
 description: "What the Model Context Protocol does, what changed in the July 2026 version, and the security controls you need to add around it before agents use it at work."
 reading_time: 6 min read
 featured_image: "/assets/images/art/light-agentic-lg.webp"
+image:
+  path: "/assets/images/share/mcp-enterprise-architecture.jpg"
+  width: 1200
+  height: 630
 related_service: "/ai-capabilities/"
 video:
   id: Ryv9n9DckBM

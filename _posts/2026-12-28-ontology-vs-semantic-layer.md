@@ -8,10 +8,6 @@ description: "A plain guide to the difference between an ontology and a semantic
 reading_time: 4 min read
 featured_image: "/assets/images/art/light-crystal-lg.webp"
 related_service: "/ai-capabilities/data-agents/"
-video:
-  id: orRyDmeJMHc
-  poster: "/assets/images/video/ontology-vs-semantic-layer.webp"
-  length: 1 min 42 sec
 ---
 
 "Ontology" used to be a word for academics and a few specialist teams. It is now a product name. Snowflake has [Business Ontology](https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology) in preview, Microsoft has an [ontology item in Fabric IQ](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview), also in preview, and Databricks released [Unity Ontology](https://www.databricks.com/company/newsroom/press-releases/databricks-introduces-unity-ontology-open-governed-context-every) in December 2026.

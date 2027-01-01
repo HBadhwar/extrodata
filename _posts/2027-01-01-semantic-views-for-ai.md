@@ -8,10 +8,6 @@ description: "How Snowflake, Databricks, BigQuery and Microsoft Fabric let you d
 reading_time: 5 min read
 featured_image: "/assets/images/art/light-analytics-lg.webp"
 related_service: "/ai-capabilities/data-agents/"
-video:
-  id: yUplgDMtbK4
-  poster: "/assets/images/video/semantic-views-for-ai.webp"
-  length: 1 min 40 sec
 ---
 
 For years, the definition of revenue lived in a reporting tool. That was fine while people read reports. AI agents often skip the report and query the data directly, so they never see the definition.
