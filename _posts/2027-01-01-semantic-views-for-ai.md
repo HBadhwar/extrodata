@@ -7,7 +7,15 @@ category: "Context & Semantics"
 description: "How Snowflake, Databricks, BigQuery and Microsoft Fabric let you define metrics inside the data platform for AI agents, and how to avoid being locked in."
 reading_time: 5 min read
 featured_image: "/assets/images/art/light-analytics-lg.webp"
+image:
+  path: "/assets/images/share/semantic-views-for-ai.jpg"
+  width: 1200
+  height: 630
 related_service: "/ai-capabilities/data-agents/"
+video:
+  id: nmfvEvWtuZk
+  poster: "/assets/images/video/semantic-views-for-ai.webp"
+  length: 1 min 48 sec
 ---
 
 For years, the definition of revenue lived in a reporting tool. That was fine while people read reports. AI agents often skip the report and query the data directly, so they never see the definition.
