@@ -9,9 +9,9 @@ reading_time: 6 min read
 featured_image: "/assets/images/art/light-agentic-lg.webp"
 related_service: "/ai-capabilities/"
 video:
-  id: roLNWHuTvtY
+  id: Ryv9n9DckBM
   poster: "/assets/images/video/mcp-enterprise-architecture.webp"
-  length: 1 min 37 sec
+  length: 1 min 47 sec
 ---
 
 An AI agent is only useful at work if it can reach your systems. The Model Context Protocol, or MCP, has become a common way to connect the two. It is an open standard, and Snowflake, Databricks, Google and Microsoft all offer MCP servers for their data platforms.
