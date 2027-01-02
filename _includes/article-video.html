@@ -4,16 +4,17 @@ video:
   poster: /assets/images/video/<slug>.webp
   length: 1 min 42 sec
   wide: true          (widescreen videos only)
+Other pages can pass their own label, title and text, and centred=true.
 Nothing loads from YouTube until the visitor presses play. {% endcomment %}
 {% if page.video.id %}
-<aside class="article-video{% if page.video.wide %} article-video--wide{% endif %}" aria-label="Video version of this article">
+<aside class="article-video{% if page.video.wide %} article-video--wide{% endif %}{% if include.centred %} article-video--centred{% endif %}" aria-label="{{ include.label | default: 'Video version of this article' }}">
   <a class="article-video__play" href="https://www.youtube.com/watch?v={{ page.video.id }}" target="_blank" rel="noopener noreferrer" data-video="{{ page.video.id }}" data-title="{{ page.title | escape }}" aria-label="Play the video: {{ page.title | escape }}">
     <img src="{{ page.video.poster | relative_url }}" alt="" {% if page.video.wide %}width="960" height="540"{% else %}width="540" height="960"{% endif %} loading="lazy">
     <svg viewBox="0 0 56 56" width="32" height="32" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#0a57b5"/><path d="M23 18.5v19l15-9.5z" fill="#fff"/></svg>
   </a>
   <div class="article-video__text">
-    <p class="article-video__title">Prefer to watch?</p>
-    <p class="article-video__note">{% if page.video.wide %}A video walkthrough{% else %}A short video{% endif %} covers the main points{% if page.video.length %} ({{ page.video.length }}){% endif %}. It plays from <a href="https://www.youtube.com/watch?v={{ page.video.id }}" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+    <p class="article-video__title">{{ include.title | default: "Prefer to watch?" }}</p>
+    <p class="article-video__note">{% if include.text %}{{ include.text }}{% elsif page.video.wide %}A video walkthrough covers the main points{% else %}A short video covers the main points{% endif %}{% if page.video.length %} ({{ page.video.length }}){% endif %}. It plays from <a href="https://www.youtube.com/watch?v={{ page.video.id }}" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
   </div>
 </aside>
 <script>
