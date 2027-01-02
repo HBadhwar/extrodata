@@ -13,9 +13,9 @@ image:
   height: 630
 related_service: "/ai-capabilities/data-agents/"
 video:
-  id: nmfvEvWtuZk
+  id: MN12CEjg3c8
   poster: "/assets/images/video/semantic-views-for-ai.webp"
-  length: 1 min 48 sec
+  length: 1 min 53 sec
 ---
 
 For years, the definition of revenue lived in a reporting tool. That was fine while people read reports. AI agents often skip the report and query the data directly, so they never see the definition.

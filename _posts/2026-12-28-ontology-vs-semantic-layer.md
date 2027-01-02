@@ -13,9 +13,9 @@ image:
   height: 630
 related_service: "/ai-capabilities/data-agents/"
 video:
-  id: x4FGaX-t6pQ
+  id: D006de5LkJo
   poster: "/assets/images/video/ontology-vs-semantic-layer.webp"
-  length: 1 min 46 sec
+  length: 1 min 58 sec
 ---
 
 "Ontology" used to be a word for academics and a few specialist teams. It is now a product name. Snowflake has [Business Ontology](https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology) in preview, Microsoft has an [ontology item in Fabric IQ](https://learn.microsoft.com/en-us/fabric/iq/ontology/overview), also in preview, and Databricks released [Unity Ontology](https://www.databricks.com/company/newsroom/press-releases/databricks-introduces-unity-ontology-open-governed-context-every) in December 2026.
