@@ -12,9 +12,9 @@ image:
   width: 1200
   height: 630
 video:
-  id: iHdqutHTCyE
+  id: bnGD7lQDtbE
   poster: "/assets/images/video/ssas-to-modern-semantic-layer.webp"
-  length: 8 min 56 sec
+  length: 8 min 55 sec
   wide: true
 ---
 
