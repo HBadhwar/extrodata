@@ -7,7 +7,16 @@ category: "Context & Semantics"
 description: "What a context layer is, what belongs in it, and how to build one so that every AI agent works from the same business definitions, rules and permissions."
 reading_time: 4 min read
 featured_image: "/assets/images/art/light-agents-lg.webp"
+image:
+  path: "/assets/images/share/context-layer-for-ai-agents.jpg"
+  width: 1200
+  height: 630
 related_service: "/ai-capabilities/data-agents/"
+video:
+  id: cCauQ2PEYyc
+  poster: "/assets/images/video/context-layer-for-ai-agents.webp"
+  length: 7 min 26 sec
+  wide: true
 ---
 
 Ask two AI agents how many active customers you have and you may well get two different numbers. Both can write valid SQL. The trouble is that nobody told either of them what "active" means in your business.

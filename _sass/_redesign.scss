@@ -455,6 +455,10 @@ h2.service-preview__title { font-size: var(--text-2xl); }
 .article-video__text .article-video__title { font-weight: 600; color: var(--color-text); }
 .article-video__text .article-video__note { color: var(--color-text-muted); }
 .article-video iframe { flex: none; width: 280px; max-width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius-lg); background: #000; }
+.article-video--wide .article-video__play { width: 168px; aspect-ratio: 16 / 9; }
+.article-video--wide .article-video__play img { object-position: 50% 50%; }
+.article-video--wide.is-playing { flex-direction: column; align-items: stretch; }
+.article-video--wide iframe { width: 100%; aspect-ratio: 16 / 9; }
 .article-video + .related-service { margin-top: var(--space-6); }
 @media (max-width: 600px) {
   .article-video.is-playing { flex-direction: column; align-items: flex-start; }
